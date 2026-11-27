@@ -1,0 +1,1784 @@
+{
+  "schemaVersion": 1,
+  "auditSource": "seed_snapshot",
+  "slug": "cloud-ai-pricing-overage-report",
+  "title": "2026 Cloud & AI Dev Tool Pricing, Hidden Overages & 90-Day Verification Report",
+  "subtitle": "Reproducible unit-economics benchmark across Cloud VPS/PaaS, AI App Builders, Web Scraping APIs, Voice AI, and Workflow Automation — exported from CostPicks's offline repository seed snapshot (see /data/benchmarks/cloud-ai-pricing-overage.json for live 90-day PostgreSQL price_history observations).",
+  "generatedAt": "2026-11-27T23:03:31.438Z",
+  "methodologyNote": "Hidden-overage scenarios are calculated deterministically from official vendor pricing pages using CostPicks's open rate-card formulas (shared with /calculators/cloud-hosting-cost, /calculators/ai-credit-burn, and /calculators/automation-cost). This offline export reflects CostPicks's repository seed snapshot with 0 live database observations and no synthetic live check timestamps; query https://costpicks.com/data/benchmarks/cloud-ai-pricing-overage.json for live PostgreSQL 90-day price_history observations.",
+  "caveatNote": "Rate-card scenarios model published self-serve tiers and explicit utilization/multiplier assumptions—not synthetic latency or throughput lab benchmarks. Because this file is an offline repository seed snapshot, 90-day observation counts are 0 and live verification timestamps are omitted; see https://costpicks.com/data/benchmarks/cloud-ai-pricing-overage.json for live PostgreSQL verification data.",
+  "canonicalUrl": "https://costpicks.com/benchmarks/cloud-ai-pricing-overage-report",
+  "markdownUrl": "https://costpicks.com/benchmarks/cloud-ai-pricing-overage-report.md",
+  "datasetUrl": "https://costpicks.com/data/benchmarks/cloud-ai-pricing-overage.json",
+  "catalogUrl": "https://costpicks.com/data/catalog.json",
+  "keyFindings": [
+    "Egress & always-on RAM cliff: At 4 vCPU / 8 GB RAM / 4 TB outbound egress, Contabo Cloud VPS 4 totals $5.28/mo (unmetered traffic) versus $375.00/mo on Railway Pro ($200.00/mo in $0.05/GB egress alone).",
+    "Multi-seat AI app builder crossover: For a 3-person team running 180 prompts/mo (80K tokens/prompt), Lovable Pro's shared workspace credits total $41.67/mo vs $90.00/mo on Bolt.new Teams ($30/seat/mo)—whereas solo high-token builders can get more throughput inside Bolt.new Pro's $25/mo 10M token pool.",
+    "RAG scraping scale inflection: At 100,000 Markdown pages/month, Firecrawl Standard drops effective cost to $0.99 per 1K pages ($99/mo) versus $150.00/mo on Bright Data Web Unlocker PAYG ($1.50/1K)—but enabling 30% structured JSON extraction (5 credits/page) pushes credit burn 2.2x higher.",
+    "Voice AI headline vs all-in bill: At 2,500 live call minutes/month, Vapi's direct orchestration invoice is $154.00/mo ($29 Core + $0.05/min)—representing ~31% of an estimated $504.00/mo ($0.20/min) studio BYO stack (Deepgram + frontier LLM + ElevenLabs + Twilio).",
+    "Workflow step-depth multiplier: Running 2,500 monthly workflows of 20 steps each fits inside 1 n8n Cloud Starter tier (€20/mo annual, 2,500 executions) while consuming 50,000 Make.com module credits (5× Make.com Pro's base 10,000-credit quota)."
+  ],
+  "cloudScenarios": [
+    {
+      "id": "solo-mvp",
+      "label": "Solo Founder MVP",
+      "summary": "2 vCPU, 2 GB RAM, 40 GB storage, 200 GB egress, 60% active load",
+      "result": {
+        "input": {
+          "vcpu": 2,
+          "ramGb": 2,
+          "storageGb": 40,
+          "egressGb": 200,
+          "teamSeats": 1,
+          "utilizationPercent": 60,
+          "billingTerm": "monthly",
+          "gpuHoursPerMonth": 0,
+          "gpuCloudTier": "community"
+        },
+        "providers": [
+          {
+            "providerKey": "contabo",
+            "providerName": "Contabo Cloud VPS",
+            "productSlug": "contabo-cloud-vps-4",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+            "sourceUrl": "https://contabo.com/en/vps/",
+            "computeCostUsd": 6.75,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 6.75,
+            "notes": [
+              "Uses standard month-to-month rate; switching to a 24-month term lowers this tier to ~$5.28/mo.",
+              "Unmetered standard traffic ($0 egress overage)."
+            ],
+            "isLowestCost": true,
+            "savingsVsHighestUsd": 45.25
+          },
+          {
+            "providerKey": "digitalocean",
+            "providerName": "DigitalOcean Basic Droplet",
+            "productSlug": "digitalocean-basic-droplet",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "DigitalOcean Basic Droplet (2 vCPU / 2 GB / 50 GB)",
+            "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+            "computeCostUsd": 12,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 12,
+            "notes": [
+              "Hourly billing capped at 672 hrs/mo; includes 2,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included Droplet transfer pool."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 40
+          },
+          {
+            "providerKey": "vultr",
+            "providerName": "Vultr Cloud Compute",
+            "productSlug": "vultr-cloud-compute",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Vultr Cloud Compute (2 vCPU / 4 GB / 80 GB)",
+            "sourceUrl": "https://www.vultr.com/pricing/",
+            "computeCostUsd": 24,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 24,
+            "notes": [
+              "32 global data center locations; includes 3,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included transfer allocation."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 28
+          },
+          {
+            "providerKey": "railway",
+            "providerName": "Railway Pro",
+            "productSlug": "railway-pro",
+            "hostingModel": "Managed PaaS",
+            "matchedTierLabel": "Railway Pro (60% active compute)",
+            "sourceUrl": "https://railway.com/pricing",
+            "computeCostUsd": 36,
+            "storageCostUsd": 6,
+            "egressCostUsd": 10,
+            "seatCostUsd": 0,
+            "workspaceMinimumUsd": 20,
+            "includedCreditOffsetUsd": 20,
+            "totalMonthlyUsd": 52,
+            "notes": [
+              "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (60% active load)."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 0
+          }
+        ],
+        "lowestCostProvider": {
+          "providerKey": "contabo",
+          "providerName": "Contabo Cloud VPS",
+          "productSlug": "contabo-cloud-vps-4",
+          "hostingModel": "Self-Managed VPS",
+          "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+          "sourceUrl": "https://contabo.com/en/vps/",
+          "computeCostUsd": 6.75,
+          "storageCostUsd": 0,
+          "egressCostUsd": 0,
+          "seatCostUsd": 0,
+          "includedCreditOffsetUsd": 0,
+          "totalMonthlyUsd": 6.75,
+          "notes": [
+            "Uses standard month-to-month rate; switching to a 24-month term lowers this tier to ~$5.28/mo.",
+            "Unmetered standard traffic ($0 egress overage)."
+          ],
+          "isLowestCost": true,
+          "savingsVsHighestUsd": 45.25
+        },
+        "highestCostProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (60% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 36,
+          "storageCostUsd": 6,
+          "egressCostUsd": 10,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 52,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (60% active load)."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "managedPaasProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (60% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 36,
+          "storageCostUsd": 6,
+          "egressCostUsd": 10,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 52,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (60% active load)."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "gpuAddOn": {
+          "productSlug": "runpod-rtx-4090",
+          "providerName": "RunPod RTX 4090",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+          "tierLabel": "RunPod RTX 4090 Community Cloud ($0.34/GPU-hr; region availability varies)",
+          "hourlyRateUsd": 0.34,
+          "gpuHoursPerMonth": 0,
+          "gpuComputeCostUsd": 0,
+          "volumeStorageCostUsd": 0,
+          "totalMonthlyUsd": 0,
+          "note": "Set GPU burst hours above 0 to add on-demand RTX 4090 inference/fine-tuning spend ($0.34/GPU-hr Community, $0.89/GPU-hr Secure)."
+        }
+      }
+    },
+    {
+      "id": "saas-docker-stack",
+      "label": "SaaS Docker Stack (8 GB)",
+      "summary": "4 vCPU, 8 GB RAM, 100 GB NVMe, 1,000 GB egress, 24/7 always-on",
+      "result": {
+        "input": {
+          "vcpu": 4,
+          "ramGb": 8,
+          "storageGb": 100,
+          "egressGb": 1000,
+          "teamSeats": 2,
+          "utilizationPercent": 100,
+          "billingTerm": "commitment",
+          "gpuHoursPerMonth": 0,
+          "gpuCloudTier": "community"
+        },
+        "providers": [
+          {
+            "providerKey": "contabo",
+            "providerName": "Contabo Cloud VPS",
+            "productSlug": "contabo-cloud-vps-4",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+            "sourceUrl": "https://contabo.com/en/vps/",
+            "computeCostUsd": 5.28,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 5.28,
+            "notes": [
+              "Uses 24-month commitment monthly rate (~$5.28/mo on this tier).",
+              "Unmetered standard traffic ($0 egress overage)."
+            ],
+            "isLowestCost": true,
+            "savingsVsHighestUsd": 219.72
+          },
+          {
+            "providerKey": "digitalocean",
+            "providerName": "DigitalOcean Basic Droplet",
+            "productSlug": "digitalocean-basic-droplet",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "DigitalOcean Basic Droplet (4 vCPU / 8 GB / 160 GB)",
+            "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+            "computeCostUsd": 48,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 48,
+            "notes": [
+              "Hourly billing capped at 672 hrs/mo; includes 5,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included Droplet transfer pool."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 177
+          },
+          {
+            "providerKey": "vultr",
+            "providerName": "Vultr Cloud Compute",
+            "productSlug": "vultr-cloud-compute",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Vultr Cloud Compute (4 vCPU / 8 GB / 160 GB)",
+            "sourceUrl": "https://www.vultr.com/pricing/",
+            "computeCostUsd": 48,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 48,
+            "notes": [
+              "32 global data center locations; includes 4,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included transfer allocation."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 177
+          },
+          {
+            "providerKey": "railway",
+            "providerName": "Railway Pro",
+            "productSlug": "railway-pro",
+            "hostingModel": "Managed PaaS",
+            "matchedTierLabel": "Railway Pro (100% active compute)",
+            "sourceUrl": "https://railway.com/pricing",
+            "computeCostUsd": 160,
+            "storageCostUsd": 15,
+            "egressCostUsd": 50,
+            "seatCostUsd": 0,
+            "workspaceMinimumUsd": 20,
+            "includedCreditOffsetUsd": 20,
+            "totalMonthlyUsd": 225,
+            "notes": [
+              "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load).",
+              "Metered network egress ($0.05/GB) adds $50.00/mo at 1,000 GB."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 0
+          }
+        ],
+        "lowestCostProvider": {
+          "providerKey": "contabo",
+          "providerName": "Contabo Cloud VPS",
+          "productSlug": "contabo-cloud-vps-4",
+          "hostingModel": "Self-Managed VPS",
+          "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+          "sourceUrl": "https://contabo.com/en/vps/",
+          "computeCostUsd": 5.28,
+          "storageCostUsd": 0,
+          "egressCostUsd": 0,
+          "seatCostUsd": 0,
+          "includedCreditOffsetUsd": 0,
+          "totalMonthlyUsd": 5.28,
+          "notes": [
+            "Uses 24-month commitment monthly rate (~$5.28/mo on this tier).",
+            "Unmetered standard traffic ($0 egress overage)."
+          ],
+          "isLowestCost": true,
+          "savingsVsHighestUsd": 219.72
+        },
+        "highestCostProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (100% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 160,
+          "storageCostUsd": 15,
+          "egressCostUsd": 50,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 225,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load).",
+            "Metered network egress ($0.05/GB) adds $50.00/mo at 1,000 GB."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "managedPaasProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (100% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 160,
+          "storageCostUsd": 15,
+          "egressCostUsd": 50,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 225,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load).",
+            "Metered network egress ($0.05/GB) adds $50.00/mo at 1,000 GB."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "gpuAddOn": {
+          "productSlug": "runpod-rtx-4090",
+          "providerName": "RunPod RTX 4090",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+          "tierLabel": "RunPod RTX 4090 Community Cloud ($0.34/GPU-hr; region availability varies)",
+          "hourlyRateUsd": 0.34,
+          "gpuHoursPerMonth": 0,
+          "gpuComputeCostUsd": 0,
+          "volumeStorageCostUsd": 0,
+          "totalMonthlyUsd": 0,
+          "note": "Set GPU burst hours above 0 to add on-demand RTX 4090 inference/fine-tuning spend ($0.34/GPU-hr Community, $0.89/GPU-hr Secure)."
+        }
+      }
+    },
+    {
+      "id": "bandwidth-heavy-api",
+      "label": "Bandwidth-Heavy API / GEO Site",
+      "summary": "4 vCPU, 8 GB RAM, 100 GB NVMe, 4,000 GB egress — tests hidden egress fees",
+      "result": {
+        "input": {
+          "vcpu": 4,
+          "ramGb": 8,
+          "storageGb": 100,
+          "egressGb": 4000,
+          "teamSeats": 2,
+          "utilizationPercent": 100,
+          "billingTerm": "commitment",
+          "gpuHoursPerMonth": 0,
+          "gpuCloudTier": "community"
+        },
+        "providers": [
+          {
+            "providerKey": "contabo",
+            "providerName": "Contabo Cloud VPS",
+            "productSlug": "contabo-cloud-vps-4",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+            "sourceUrl": "https://contabo.com/en/vps/",
+            "computeCostUsd": 5.28,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 5.28,
+            "notes": [
+              "Uses 24-month commitment monthly rate (~$5.28/mo on this tier).",
+              "Unmetered standard traffic ($0 egress overage)."
+            ],
+            "isLowestCost": true,
+            "savingsVsHighestUsd": 369.72
+          },
+          {
+            "providerKey": "digitalocean",
+            "providerName": "DigitalOcean Basic Droplet",
+            "productSlug": "digitalocean-basic-droplet",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "DigitalOcean Basic Droplet (4 vCPU / 8 GB / 160 GB)",
+            "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+            "computeCostUsd": 48,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 48,
+            "notes": [
+              "Hourly billing capped at 672 hrs/mo; includes 5,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included Droplet transfer pool."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 327
+          },
+          {
+            "providerKey": "vultr",
+            "providerName": "Vultr Cloud Compute",
+            "productSlug": "vultr-cloud-compute",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Vultr Cloud Compute (4 vCPU / 8 GB / 160 GB)",
+            "sourceUrl": "https://www.vultr.com/pricing/",
+            "computeCostUsd": 48,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 48,
+            "notes": [
+              "32 global data center locations; includes 4,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included transfer allocation."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 327
+          },
+          {
+            "providerKey": "railway",
+            "providerName": "Railway Pro",
+            "productSlug": "railway-pro",
+            "hostingModel": "Managed PaaS",
+            "matchedTierLabel": "Railway Pro (100% active compute)",
+            "sourceUrl": "https://railway.com/pricing",
+            "computeCostUsd": 160,
+            "storageCostUsd": 15,
+            "egressCostUsd": 200,
+            "seatCostUsd": 0,
+            "workspaceMinimumUsd": 20,
+            "includedCreditOffsetUsd": 20,
+            "totalMonthlyUsd": 375,
+            "notes": [
+              "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load).",
+              "Metered network egress ($0.05/GB) adds $200.00/mo at 4,000 GB."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 0
+          }
+        ],
+        "lowestCostProvider": {
+          "providerKey": "contabo",
+          "providerName": "Contabo Cloud VPS",
+          "productSlug": "contabo-cloud-vps-4",
+          "hostingModel": "Self-Managed VPS",
+          "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+          "sourceUrl": "https://contabo.com/en/vps/",
+          "computeCostUsd": 5.28,
+          "storageCostUsd": 0,
+          "egressCostUsd": 0,
+          "seatCostUsd": 0,
+          "includedCreditOffsetUsd": 0,
+          "totalMonthlyUsd": 5.28,
+          "notes": [
+            "Uses 24-month commitment monthly rate (~$5.28/mo on this tier).",
+            "Unmetered standard traffic ($0 egress overage)."
+          ],
+          "isLowestCost": true,
+          "savingsVsHighestUsd": 369.72
+        },
+        "highestCostProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (100% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 160,
+          "storageCostUsd": 15,
+          "egressCostUsd": 200,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 375,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load).",
+            "Metered network egress ($0.05/GB) adds $200.00/mo at 4,000 GB."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "managedPaasProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (100% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 160,
+          "storageCostUsd": 15,
+          "egressCostUsd": 200,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 375,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load).",
+            "Metered network egress ($0.05/GB) adds $200.00/mo at 4,000 GB."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "gpuAddOn": {
+          "productSlug": "runpod-rtx-4090",
+          "providerName": "RunPod RTX 4090",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+          "tierLabel": "RunPod RTX 4090 Community Cloud ($0.34/GPU-hr; region availability varies)",
+          "hourlyRateUsd": 0.34,
+          "gpuHoursPerMonth": 0,
+          "gpuComputeCostUsd": 0,
+          "volumeStorageCostUsd": 0,
+          "totalMonthlyUsd": 0,
+          "note": "Set GPU burst hours above 0 to add on-demand RTX 4090 inference/fine-tuning spend ($0.34/GPU-hr Community, $0.89/GPU-hr Secure)."
+        }
+      }
+    },
+    {
+      "id": "zero-ops-team-paas",
+      "label": "Zero-Ops Team App (Bursty)",
+      "summary": "2 vCPU, 4 GB RAM, 40 GB volume, 300 GB egress, 35% average utilization",
+      "result": {
+        "input": {
+          "vcpu": 2,
+          "ramGb": 4,
+          "storageGb": 40,
+          "egressGb": 300,
+          "teamSeats": 3,
+          "utilizationPercent": 35,
+          "billingTerm": "monthly",
+          "gpuHoursPerMonth": 0,
+          "gpuCloudTier": "community"
+        },
+        "providers": [
+          {
+            "providerKey": "contabo",
+            "providerName": "Contabo Cloud VPS",
+            "productSlug": "contabo-cloud-vps-4",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+            "sourceUrl": "https://contabo.com/en/vps/",
+            "computeCostUsd": 6.75,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 6.75,
+            "notes": [
+              "Uses standard month-to-month rate; switching to a 24-month term lowers this tier to ~$5.28/mo.",
+              "Unmetered standard traffic ($0 egress overage)."
+            ],
+            "isLowestCost": true,
+            "savingsVsHighestUsd": 42.25
+          },
+          {
+            "providerKey": "digitalocean",
+            "providerName": "DigitalOcean Basic Droplet",
+            "productSlug": "digitalocean-basic-droplet",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "DigitalOcean Basic Droplet (2 vCPU / 4 GB / 80 GB)",
+            "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+            "computeCostUsd": 24,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 24,
+            "notes": [
+              "Hourly billing capped at 672 hrs/mo; includes 4,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included Droplet transfer pool."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 25
+          },
+          {
+            "providerKey": "vultr",
+            "providerName": "Vultr Cloud Compute",
+            "productSlug": "vultr-cloud-compute",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Vultr Cloud Compute (2 vCPU / 4 GB / 80 GB)",
+            "sourceUrl": "https://www.vultr.com/pricing/",
+            "computeCostUsd": 24,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 24,
+            "notes": [
+              "32 global data center locations; includes 3,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included transfer allocation."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 25
+          },
+          {
+            "providerKey": "railway",
+            "providerName": "Railway Pro",
+            "productSlug": "railway-pro",
+            "hostingModel": "Managed PaaS",
+            "matchedTierLabel": "Railway Pro (35% active compute)",
+            "sourceUrl": "https://railway.com/pricing",
+            "computeCostUsd": 28,
+            "storageCostUsd": 6,
+            "egressCostUsd": 15,
+            "seatCostUsd": 0,
+            "workspaceMinimumUsd": 20,
+            "includedCreditOffsetUsd": 20,
+            "totalMonthlyUsd": 49,
+            "notes": [
+              "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (35% active load)."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 0
+          }
+        ],
+        "lowestCostProvider": {
+          "providerKey": "contabo",
+          "providerName": "Contabo Cloud VPS",
+          "productSlug": "contabo-cloud-vps-4",
+          "hostingModel": "Self-Managed VPS",
+          "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+          "sourceUrl": "https://contabo.com/en/vps/",
+          "computeCostUsd": 6.75,
+          "storageCostUsd": 0,
+          "egressCostUsd": 0,
+          "seatCostUsd": 0,
+          "includedCreditOffsetUsd": 0,
+          "totalMonthlyUsd": 6.75,
+          "notes": [
+            "Uses standard month-to-month rate; switching to a 24-month term lowers this tier to ~$5.28/mo.",
+            "Unmetered standard traffic ($0 egress overage)."
+          ],
+          "isLowestCost": true,
+          "savingsVsHighestUsd": 42.25
+        },
+        "highestCostProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (35% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 28,
+          "storageCostUsd": 6,
+          "egressCostUsd": 15,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 49,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (35% active load)."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "managedPaasProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (35% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 28,
+          "storageCostUsd": 6,
+          "egressCostUsd": 15,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 49,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (35% active load)."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "gpuAddOn": {
+          "productSlug": "runpod-rtx-4090",
+          "providerName": "RunPod RTX 4090",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+          "tierLabel": "RunPod RTX 4090 Community Cloud ($0.34/GPU-hr; region availability varies)",
+          "hourlyRateUsd": 0.34,
+          "gpuHoursPerMonth": 0,
+          "gpuComputeCostUsd": 0,
+          "volumeStorageCostUsd": 0,
+          "totalMonthlyUsd": 0,
+          "note": "Set GPU burst hours above 0 to add on-demand RTX 4090 inference/fine-tuning spend ($0.34/GPU-hr Community, $0.89/GPU-hr Secure)."
+        }
+      }
+    },
+    {
+      "id": "ai-inference-gpu-burst",
+      "label": "Web App + RTX 4090 GPU Burst",
+      "summary": "4 vCPU, 8 GB RAM app server + 60 hrs/mo RunPod RTX 4090 Community Cloud inference",
+      "result": {
+        "input": {
+          "vcpu": 4,
+          "ramGb": 8,
+          "storageGb": 100,
+          "egressGb": 500,
+          "teamSeats": 1,
+          "utilizationPercent": 100,
+          "billingTerm": "monthly",
+          "gpuHoursPerMonth": 60,
+          "gpuCloudTier": "community"
+        },
+        "providers": [
+          {
+            "providerKey": "contabo",
+            "providerName": "Contabo Cloud VPS",
+            "productSlug": "contabo-cloud-vps-4",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+            "sourceUrl": "https://contabo.com/en/vps/",
+            "computeCostUsd": 6.75,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 6.75,
+            "notes": [
+              "Uses standard month-to-month rate; switching to a 24-month term lowers this tier to ~$5.28/mo.",
+              "Unmetered standard traffic ($0 egress overage)."
+            ],
+            "isLowestCost": true,
+            "savingsVsHighestUsd": 193.25
+          },
+          {
+            "providerKey": "digitalocean",
+            "providerName": "DigitalOcean Basic Droplet",
+            "productSlug": "digitalocean-basic-droplet",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "DigitalOcean Basic Droplet (4 vCPU / 8 GB / 160 GB)",
+            "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+            "computeCostUsd": 48,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 48,
+            "notes": [
+              "Hourly billing capped at 672 hrs/mo; includes 5,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included Droplet transfer pool."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 152
+          },
+          {
+            "providerKey": "vultr",
+            "providerName": "Vultr Cloud Compute",
+            "productSlug": "vultr-cloud-compute",
+            "hostingModel": "Self-Managed VPS",
+            "matchedTierLabel": "Vultr Cloud Compute (4 vCPU / 8 GB / 160 GB)",
+            "sourceUrl": "https://www.vultr.com/pricing/",
+            "computeCostUsd": 48,
+            "storageCostUsd": 0,
+            "egressCostUsd": 0,
+            "seatCostUsd": 0,
+            "includedCreditOffsetUsd": 0,
+            "totalMonthlyUsd": 48,
+            "notes": [
+              "32 global data center locations; includes 4,000 GB outbound transfer.",
+              "Outbound bandwidth fits inside the included transfer allocation."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 152
+          },
+          {
+            "providerKey": "railway",
+            "providerName": "Railway Pro",
+            "productSlug": "railway-pro",
+            "hostingModel": "Managed PaaS",
+            "matchedTierLabel": "Railway Pro (100% active compute)",
+            "sourceUrl": "https://railway.com/pricing",
+            "computeCostUsd": 160,
+            "storageCostUsd": 15,
+            "egressCostUsd": 25,
+            "seatCostUsd": 0,
+            "workspaceMinimumUsd": 20,
+            "includedCreditOffsetUsd": 20,
+            "totalMonthlyUsd": 200,
+            "notes": [
+              "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load)."
+            ],
+            "isLowestCost": false,
+            "savingsVsHighestUsd": 0
+          }
+        ],
+        "lowestCostProvider": {
+          "providerKey": "contabo",
+          "providerName": "Contabo Cloud VPS",
+          "productSlug": "contabo-cloud-vps-4",
+          "hostingModel": "Self-Managed VPS",
+          "matchedTierLabel": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+          "sourceUrl": "https://contabo.com/en/vps/",
+          "computeCostUsd": 6.75,
+          "storageCostUsd": 0,
+          "egressCostUsd": 0,
+          "seatCostUsd": 0,
+          "includedCreditOffsetUsd": 0,
+          "totalMonthlyUsd": 6.75,
+          "notes": [
+            "Uses standard month-to-month rate; switching to a 24-month term lowers this tier to ~$5.28/mo.",
+            "Unmetered standard traffic ($0 egress overage)."
+          ],
+          "isLowestCost": true,
+          "savingsVsHighestUsd": 193.25
+        },
+        "highestCostProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (100% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 160,
+          "storageCostUsd": 15,
+          "egressCostUsd": 25,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 200,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load)."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "managedPaasProvider": {
+          "providerKey": "railway",
+          "providerName": "Railway Pro",
+          "productSlug": "railway-pro",
+          "hostingModel": "Managed PaaS",
+          "matchedTierLabel": "Railway Pro (100% active compute)",
+          "sourceUrl": "https://railway.com/pricing",
+          "computeCostUsd": 160,
+          "storageCostUsd": 15,
+          "egressCostUsd": 25,
+          "seatCostUsd": 0,
+          "workspaceMinimumUsd": 20,
+          "includedCreditOffsetUsd": 20,
+          "totalMonthlyUsd": 200,
+          "notes": [
+            "Pro has a $20/mo workspace minimum that covers the first $20 of resource usage, with no per-seat fee. Compute is metered at $20/vCPU/mo + $10/GB RAM/mo (100% active load)."
+          ],
+          "isLowestCost": false,
+          "savingsVsHighestUsd": 0
+        },
+        "gpuAddOn": {
+          "productSlug": "runpod-rtx-4090",
+          "providerName": "RunPod RTX 4090",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+          "tierLabel": "RunPod RTX 4090 Community Cloud ($0.34/GPU-hr; region availability varies)",
+          "hourlyRateUsd": 0.34,
+          "gpuHoursPerMonth": 60,
+          "gpuComputeCostUsd": 20.4,
+          "volumeStorageCostUsd": 7,
+          "totalMonthlyUsd": 27.4,
+          "note": "Per-second metered GPU pods for 60 hrs/mo + 100 GB network volume ($0.07/GB/mo); zero idle GPU spend when stopped."
+        }
+      }
+    }
+  ],
+  "aiStackScenarios": [
+    {
+      "id": "indie-solo-builder",
+      "label": "Indie Solo Builder",
+      "summary": "1 seat, 140 prompts/mo (65K tok/prompt), 4,500 scraped pages (10% JSON), 200 voice mins, 1 PR dev",
+      "result": {
+        "input": {
+          "monthlyPrompts": 140,
+          "tokensPerPromptK": 65,
+          "appBuilderSeats": 1,
+          "scrapedPagesPerMonth": 4500,
+          "structuredExtractPercent": 10,
+          "voiceCallMinutesPerMonth": 200,
+          "voiceProviderProfile": "budget",
+          "activePrDevs": 1,
+          "coderabbitTier": "essentials",
+          "annualBilling": false
+        },
+        "appBuilders": {
+          "bolt": {
+            "toolKey": "bolt",
+            "toolName": "Bolt.new",
+            "productSlug": "bolt-new-pro",
+            "category": "AI App Builder",
+            "sourceUrl": "https://bolt.new/pricing",
+            "recommendedPlan": "Bolt.new Pro (10M tokens/mo)",
+            "workloadSummary": "140 prompts × 65K tokens = 9.1M tokens/mo (1 seat)",
+            "directMonthlyUsd": 25,
+            "allInMonthlyUsd": 25,
+            "unitCostLabel": "$0.18 / prompt",
+            "notes": [
+              "Pro removes daily caps and rolls over unused tokens for up to 2 months."
+            ]
+          },
+          "lovable": {
+            "toolKey": "lovable",
+            "toolName": "Lovable Pro",
+            "productSlug": "lovable-pro",
+            "category": "AI App Builder",
+            "sourceUrl": "https://lovable.dev/pricing",
+            "recommendedPlan": "Lovable Pro 100 + 1×50 credit top-up",
+            "workloadSummary": "~140 credits/mo shared across 1 workspace member",
+            "directMonthlyUsd": 40,
+            "allInMonthlyUsd": 40,
+            "unitCostLabel": "$0.29 / credit",
+            "notes": [
+              "Unlimited workspace collaborators share one monthly credit pool ($0/extra seat).",
+              "Unused subscription credits roll over; top-ups cost $15 per 50 credits."
+            ]
+          },
+          "lowestCostSlug": "bolt-new-pro",
+          "savingsUsd": 15,
+          "verdict": "Bolt.new saves $15.00/mo at 9.1M tokens (1 seat)."
+        },
+        "firecrawl": {
+          "toolKey": "firecrawl",
+          "toolName": "Firecrawl",
+          "productSlug": "firecrawl-hobby",
+          "category": "Web Data & RAG API",
+          "sourceUrl": "https://www.firecrawl.dev/pricing",
+          "recommendedPlan": "Firecrawl Standard (100,000 credits, Monthly)",
+          "workloadSummary": "4,500 pages (10% JSON) ≈ 6,300 credits/mo",
+          "directMonthlyUsd": 99,
+          "allInMonthlyUsd": 99,
+          "unitCostLabel": "$22.00 / 1K pages",
+          "notes": [
+            "Models 1 credit/page for Markdown scrape and 5 credits/page for agentic JSON extraction.",
+            "Reference: Bright Data Web Unlocker PAYG ($1.50/1K requests) would cost ~$6.75/mo for raw HTML unblocking."
+          ]
+        },
+        "brightDataReferenceUsd": 6.75,
+        "vapi": {
+          "toolKey": "vapi",
+          "toolName": "Vapi Core",
+          "productSlug": "vapi-core",
+          "category": "Voice AI Agent",
+          "sourceUrl": "https://vapi.ai/pricing",
+          "recommendedPlan": "Vapi Core ($29/mo + $0.05/min)",
+          "workloadSummary": "200 live call mins/mo",
+          "directMonthlyUsd": 39,
+          "allInMonthlyUsd": 49,
+          "unitCostLabel": "$0.25 / min all-in",
+          "vapiPlatformUsd": 39,
+          "externalProvidersUsd": 10,
+          "effectivePerMinuteUsd": 0.25,
+          "notes": [
+            "Direct Vapi bill: $29 Core + $10.00 orchestration ($0.05/min).",
+            "Estimated BYO providers: $10.00/mo (Budget BYO stack (Deepgram + mini LLM + fast TTS + SIP ≈ $0.05/min))."
+          ]
+        },
+        "coderabbit": {
+          "toolKey": "coderabbit",
+          "toolName": "CodeRabbit",
+          "productSlug": "coderabbit-essentials",
+          "category": "AI Code Review",
+          "sourceUrl": "https://www.coderabbit.ai/pricing",
+          "recommendedPlan": "CodeRabbit Essentials (Monthly)",
+          "workloadSummary": "1 active PR developer × $30/dev/mo",
+          "directMonthlyUsd": 30,
+          "allInMonthlyUsd": 30,
+          "unitCostLabel": "$30/active dev/mo",
+          "notes": [
+            "Charges only for developers actively opening pull requests on private repositories.",
+            "Public open-source repositories remain $0/month."
+          ]
+        },
+        "combinedStackDirectUsd": 193,
+        "combinedStackAllInUsd": 203
+      }
+    },
+    {
+      "id": "three-person-ai-startup",
+      "label": "3-Person AI Startup",
+      "summary": "3 seats, 180 prompts/mo, 25,000 RAG pages (25% JSON), 1,500 voice mins, 3 PR devs",
+      "result": {
+        "input": {
+          "monthlyPrompts": 180,
+          "tokensPerPromptK": 80,
+          "appBuilderSeats": 3,
+          "scrapedPagesPerMonth": 25000,
+          "structuredExtractPercent": 25,
+          "voiceCallMinutesPerMonth": 1500,
+          "voiceProviderProfile": "standard",
+          "activePrDevs": 3,
+          "coderabbitTier": "essentials",
+          "annualBilling": true
+        },
+        "appBuilders": {
+          "bolt": {
+            "toolKey": "bolt",
+            "toolName": "Bolt.new",
+            "productSlug": "bolt-new-pro",
+            "category": "AI App Builder",
+            "sourceUrl": "https://bolt.new/pricing",
+            "recommendedPlan": "Bolt.new Teams (3 seats, 30M included tokens)",
+            "workloadSummary": "180 prompts × 80K tokens = 14.4M tokens/mo (3 seats)",
+            "directMonthlyUsd": 90,
+            "allInMonthlyUsd": 90,
+            "unitCostLabel": "$0.50 / prompt",
+            "notes": [
+              "Teams bills $30/member/month (3 seats = $90/mo base)."
+            ]
+          },
+          "lovable": {
+            "toolKey": "lovable",
+            "toolName": "Lovable Pro",
+            "productSlug": "lovable-pro",
+            "category": "AI App Builder",
+            "sourceUrl": "https://lovable.dev/pricing",
+            "recommendedPlan": "Lovable Pro 200 (Annual)",
+            "workloadSummary": "~180 credits/mo shared across 3 workspace members",
+            "directMonthlyUsd": 41.67,
+            "allInMonthlyUsd": 41.67,
+            "unitCostLabel": "$0.23 / credit",
+            "notes": [
+              "Unlimited workspace collaborators share one monthly credit pool ($0/extra seat).",
+              "Annual Pro billing (~$20.83/mo at $250/yr for 100 credits) applied."
+            ]
+          },
+          "lowestCostSlug": "lovable-pro",
+          "savingsUsd": 48.33,
+          "verdict": "Lovable Pro saves $48.33/mo because 3 collaborators share one credit pool without per-seat Teams fees."
+        },
+        "firecrawl": {
+          "toolKey": "firecrawl",
+          "toolName": "Firecrawl",
+          "productSlug": "firecrawl-hobby",
+          "category": "Web Data & RAG API",
+          "sourceUrl": "https://www.firecrawl.dev/pricing",
+          "recommendedPlan": "Firecrawl Standard (100,000 credits, Annual)",
+          "workloadSummary": "25,000 pages (25% JSON) ≈ 50,000 credits/mo",
+          "directMonthlyUsd": 83,
+          "allInMonthlyUsd": 83,
+          "unitCostLabel": "$3.32 / 1K pages",
+          "notes": [
+            "Models 1 credit/page for Markdown scrape and 5 credits/page for agentic JSON extraction.",
+            "Reference: Bright Data Web Unlocker PAYG ($1.50/1K requests) would cost ~$37.50/mo for raw HTML unblocking."
+          ]
+        },
+        "brightDataReferenceUsd": 37.5,
+        "vapi": {
+          "toolKey": "vapi",
+          "toolName": "Vapi Core",
+          "productSlug": "vapi-core",
+          "category": "Voice AI Agent",
+          "sourceUrl": "https://vapi.ai/pricing",
+          "recommendedPlan": "Vapi Core ($29/mo + $0.05/min)",
+          "workloadSummary": "1,500 live call mins/mo",
+          "directMonthlyUsd": 104,
+          "allInMonthlyUsd": 239,
+          "unitCostLabel": "$0.16 / min all-in",
+          "vapiPlatformUsd": 104,
+          "externalProvidersUsd": 135,
+          "effectivePerMinuteUsd": 0.16,
+          "notes": [
+            "Direct Vapi bill: $29 Core + $75.00 orchestration ($0.05/min).",
+            "Estimated BYO providers: $135.00/mo (Standard BYO stack (Deepgram + GPT-4o/Claude + standard TTS ≈ $0.09/min))."
+          ]
+        },
+        "coderabbit": {
+          "toolKey": "coderabbit",
+          "toolName": "CodeRabbit",
+          "productSlug": "coderabbit-essentials",
+          "category": "AI Code Review",
+          "sourceUrl": "https://www.coderabbit.ai/pricing",
+          "recommendedPlan": "CodeRabbit Essentials (Annual)",
+          "workloadSummary": "3 active PR developers × $24/dev/mo",
+          "directMonthlyUsd": 72,
+          "allInMonthlyUsd": 72,
+          "unitCostLabel": "$24/active dev/mo",
+          "notes": [
+            "Charges only for developers actively opening pull requests on private repositories.",
+            "Public open-source repositories remain $0/month."
+          ]
+        },
+        "combinedStackDirectUsd": 300.67,
+        "combinedStackAllInUsd": 435.67
+      }
+    },
+    {
+      "id": "heavy-rag-voice-agent",
+      "label": "High-Volume RAG & Voice Agent",
+      "summary": "2 seats, 300 prompts/mo, 90,000 pages (30% JSON), 5,000 studio voice mins, 5 PR devs",
+      "result": {
+        "input": {
+          "monthlyPrompts": 300,
+          "tokensPerPromptK": 100,
+          "appBuilderSeats": 2,
+          "scrapedPagesPerMonth": 90000,
+          "structuredExtractPercent": 30,
+          "voiceCallMinutesPerMonth": 5000,
+          "voiceProviderProfile": "studio",
+          "activePrDevs": 5,
+          "coderabbitTier": "team",
+          "annualBilling": true
+        },
+        "appBuilders": {
+          "bolt": {
+            "toolKey": "bolt",
+            "toolName": "Bolt.new",
+            "productSlug": "bolt-new-pro",
+            "category": "AI App Builder",
+            "sourceUrl": "https://bolt.new/pricing",
+            "recommendedPlan": "Bolt.new Teams (2 seats + 1×10M extra)",
+            "workloadSummary": "300 prompts × 100K tokens = 30.0M tokens/mo (2 seats)",
+            "directMonthlyUsd": 80,
+            "allInMonthlyUsd": 80,
+            "unitCostLabel": "$0.27 / prompt",
+            "notes": [
+              "Teams bills $30/member/month (2 seats = $60/mo base)."
+            ]
+          },
+          "lovable": {
+            "toolKey": "lovable",
+            "toolName": "Lovable Pro",
+            "productSlug": "lovable-pro",
+            "category": "AI App Builder",
+            "sourceUrl": "https://lovable.dev/pricing",
+            "recommendedPlan": "Lovable Pro 200 (Annual) + 2×50 credit top-up",
+            "workloadSummary": "~300 credits/mo shared across 2 workspace members",
+            "directMonthlyUsd": 71.67,
+            "allInMonthlyUsd": 71.67,
+            "unitCostLabel": "$0.24 / credit",
+            "notes": [
+              "Unlimited workspace collaborators share one monthly credit pool ($0/extra seat).",
+              "Annual Pro billing (~$20.83/mo at $250/yr for 100 credits) applied."
+            ]
+          },
+          "lowestCostSlug": "lovable-pro",
+          "savingsUsd": 8.33,
+          "verdict": "Lovable Pro saves $8.33/mo because 2 collaborators share one credit pool without per-seat Teams fees."
+        },
+        "firecrawl": {
+          "toolKey": "firecrawl",
+          "toolName": "Firecrawl",
+          "productSlug": "firecrawl-hobby",
+          "category": "Web Data & RAG API",
+          "sourceUrl": "https://www.firecrawl.dev/pricing",
+          "recommendedPlan": "Firecrawl Growth (500,000 credits, Annual)",
+          "workloadSummary": "90,000 pages (30% JSON) ≈ 198,000 credits/mo",
+          "directMonthlyUsd": 333,
+          "allInMonthlyUsd": 333,
+          "unitCostLabel": "$3.70 / 1K pages",
+          "notes": [
+            "Models 1 credit/page for Markdown scrape and 5 credits/page for agentic JSON extraction.",
+            "Reference: Bright Data Web Unlocker PAYG ($1.50/1K requests) would cost ~$135.00/mo for raw HTML unblocking."
+          ]
+        },
+        "brightDataReferenceUsd": 135,
+        "vapi": {
+          "toolKey": "vapi",
+          "toolName": "Vapi Core",
+          "productSlug": "vapi-core",
+          "category": "Voice AI Agent",
+          "sourceUrl": "https://vapi.ai/pricing",
+          "recommendedPlan": "Vapi Core ($29/mo + $0.05/min)",
+          "workloadSummary": "5,000 live call mins/mo",
+          "directMonthlyUsd": 279,
+          "allInMonthlyUsd": 979,
+          "unitCostLabel": "$0.20 / min all-in",
+          "vapiPlatformUsd": 279,
+          "externalProvidersUsd": 700,
+          "effectivePerMinuteUsd": 0.2,
+          "notes": [
+            "Direct Vapi bill: $29 Core + $250.00 orchestration ($0.05/min).",
+            "Estimated BYO providers: $700.00/mo (Studio BYO stack (Deepgram + frontier LLM + ElevenLabs TTS + Twilio ≈ $0.14/min))."
+          ]
+        },
+        "coderabbit": {
+          "toolKey": "coderabbit",
+          "toolName": "CodeRabbit",
+          "productSlug": "coderabbit-essentials",
+          "category": "AI Code Review",
+          "sourceUrl": "https://www.coderabbit.ai/pricing",
+          "recommendedPlan": "CodeRabbit Team (Annual)",
+          "workloadSummary": "5 active PR developers × $48/dev/mo",
+          "directMonthlyUsd": 240,
+          "allInMonthlyUsd": 240,
+          "unitCostLabel": "$48/active dev/mo",
+          "notes": [
+            "Charges only for developers actively opening pull requests on private repositories.",
+            "Public open-source repositories remain $0/month."
+          ]
+        },
+        "combinedStackDirectUsd": 923.67,
+        "combinedStackAllInUsd": 1623.67
+      }
+    }
+  ],
+  "scrapingScaleMatrix": [
+    {
+      "monthlyPages": 5000,
+      "structuredJsonPercent": 0,
+      "firecrawlCredits": 5000,
+      "firecrawlPlan": "Firecrawl Hobby (5,000 credits, Monthly)",
+      "firecrawlMonthlyUsd": 19,
+      "firecrawlPer1kPagesUsd": 3.8,
+      "brightDataPaygUsd": 7.5,
+      "brightDataPer1kPagesUsd": 1.5,
+      "lowerCostProvider": "Bright Data Web Unlocker PAYG (raw HTML)"
+    },
+    {
+      "monthlyPages": 5000,
+      "structuredJsonPercent": 25,
+      "firecrawlCredits": 10000,
+      "firecrawlPlan": "Firecrawl Standard (100,000 credits, Monthly)",
+      "firecrawlMonthlyUsd": 99,
+      "firecrawlPer1kPagesUsd": 19.8,
+      "brightDataPaygUsd": 7.5,
+      "brightDataPer1kPagesUsd": 1.5,
+      "lowerCostProvider": "Bright Data Web Unlocker PAYG (raw HTML)"
+    },
+    {
+      "monthlyPages": 50000,
+      "structuredJsonPercent": 0,
+      "firecrawlCredits": 50000,
+      "firecrawlPlan": "Firecrawl Standard (100,000 credits, Monthly)",
+      "firecrawlMonthlyUsd": 99,
+      "firecrawlPer1kPagesUsd": 1.98,
+      "brightDataPaygUsd": 75,
+      "brightDataPer1kPagesUsd": 1.5,
+      "lowerCostProvider": "Bright Data Web Unlocker PAYG (raw HTML)"
+    },
+    {
+      "monthlyPages": 100000,
+      "structuredJsonPercent": 0,
+      "firecrawlCredits": 100000,
+      "firecrawlPlan": "Firecrawl Standard (100,000 credits, Monthly)",
+      "firecrawlMonthlyUsd": 99,
+      "firecrawlPer1kPagesUsd": 0.99,
+      "brightDataPaygUsd": 150,
+      "brightDataPer1kPagesUsd": 1.5,
+      "lowerCostProvider": "Firecrawl (LLM Markdown/JSON)"
+    },
+    {
+      "monthlyPages": 100000,
+      "structuredJsonPercent": 30,
+      "firecrawlCredits": 220000,
+      "firecrawlPlan": "Firecrawl Growth (500,000 credits, Monthly)",
+      "firecrawlMonthlyUsd": 399,
+      "firecrawlPer1kPagesUsd": 3.99,
+      "brightDataPaygUsd": 150,
+      "brightDataPer1kPagesUsd": 1.5,
+      "lowerCostProvider": "Bright Data Web Unlocker PAYG (raw HTML)"
+    }
+  ],
+  "voiceVolumeMatrix": [
+    {
+      "monthlyMinutes": 500,
+      "vapiDirectUsd": 54,
+      "vapiBudgetAllInUsd": 79,
+      "vapiStandardAllInUsd": 99,
+      "vapiStudioAllInUsd": 124,
+      "studioPerMinUsd": 0.25,
+      "vapiShareOfStudioPercent": 44
+    },
+    {
+      "monthlyMinutes": 2500,
+      "vapiDirectUsd": 154,
+      "vapiBudgetAllInUsd": 279,
+      "vapiStandardAllInUsd": 379,
+      "vapiStudioAllInUsd": 504,
+      "studioPerMinUsd": 0.2,
+      "vapiShareOfStudioPercent": 31
+    },
+    {
+      "monthlyMinutes": 10000,
+      "vapiDirectUsd": 529,
+      "vapiBudgetAllInUsd": 1029,
+      "vapiStandardAllInUsd": 1429,
+      "vapiStudioAllInUsd": 1929,
+      "studioPerMinUsd": 0.19,
+      "vapiShareOfStudioPercent": 27
+    }
+  ],
+  "workflowStepMatrix": [
+    {
+      "stepsPerRun": 3,
+      "monthlyRuns": 2500,
+      "n8nExecutions": 2500,
+      "makeCreditsNeeded": 7500,
+      "n8nStarterAnnualEur": 20,
+      "n8nStarterMonthlyEur": 24,
+      "makeProMonthlyUsd": 26,
+      "makeProAnnualMonthlyEquivUsd": 21,
+      "note": "Fits inside Make.com Pro's base 10,000-credit monthly quota."
+    },
+    {
+      "stepsPerRun": 10,
+      "monthlyRuns": 2500,
+      "n8nExecutions": 2500,
+      "makeCreditsNeeded": 25000,
+      "n8nStarterAnnualEur": 20,
+      "n8nStarterMonthlyEur": 24,
+      "makeProMonthlyUsd": 78,
+      "makeProAnnualMonthlyEquivUsd": 63,
+      "note": "Requires 3× Make.com's 10,000-credit base tier (25,000 credits), while still fitting inside 1 n8n Starter tier (2,500 executions)."
+    },
+    {
+      "stepsPerRun": 20,
+      "monthlyRuns": 2500,
+      "n8nExecutions": 2500,
+      "makeCreditsNeeded": 50000,
+      "n8nStarterAnnualEur": 20,
+      "n8nStarterMonthlyEur": 24,
+      "makeProMonthlyUsd": 130,
+      "makeProAnnualMonthlyEquivUsd": 105,
+      "note": "Requires 5× Make.com's 10,000-credit base tier (50,000 credits), while still fitting inside 1 n8n Starter tier (2,500 executions)."
+    }
+  ],
+  "livePriceAudit": {
+    "trackedProducts": 20,
+    "liveVerifiedOffers": 0,
+    "totalOffers": 20,
+    "total90dObservations": 0,
+    "latestVerifiedDate": null,
+    "rows": [
+      {
+        "productName": "Apify Starter",
+        "brand": "Apify",
+        "productUrl": "https://costpicks.com/p/apify-starter",
+        "category": "AI Web Data, Scraping & Search APIs",
+        "merchant": "Apify",
+        "sourceUrl": "https://apify.com/pricing",
+        "currentQuote": "$19/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Better Stack Uptime & Telemetry",
+        "brand": "Better Stack",
+        "productUrl": "https://costpicks.com/p/better-stack-uptime",
+        "category": "Uptime Monitoring, Logs & Transactional Email",
+        "merchant": "Better Stack",
+        "sourceUrl": "https://betterstack.com/pricing",
+        "currentQuote": "$29/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Bolt.new Pro",
+        "brand": "StackBlitz",
+        "productUrl": "https://costpicks.com/p/bolt-new-pro",
+        "category": "AI App Builders & Coding Assistants",
+        "merchant": "StackBlitz",
+        "sourceUrl": "https://bolt.new/pricing",
+        "currentQuote": "$25/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Brevo Starter (Email + Transactional)",
+        "brand": "Brevo",
+        "productUrl": "https://costpicks.com/p/brevo-starter",
+        "category": "Uptime Monitoring, Logs & Transactional Email",
+        "merchant": "Brevo",
+        "sourceUrl": "https://www.brevo.com/pricing",
+        "currentQuote": "$9/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Bright Data Proxy & Web Unlocker",
+        "brand": "Bright Data",
+        "productUrl": "https://costpicks.com/p/bright-data-web-unlocker",
+        "category": "AI Web Data, Scraping & Search APIs",
+        "merchant": "Bright Data",
+        "sourceUrl": "https://brightdata.com/pricing/web-unlocker",
+        "currentQuote": "$1.50 per 1,000 requests (Pay-As-You-Go)",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "pay_as_you_go"
+      },
+      {
+        "productName": "CodeRabbit Essentials",
+        "brand": "CodeRabbit",
+        "productUrl": "https://costpicks.com/p/coderabbit-essentials",
+        "category": "AI App Builders & Coding Assistants",
+        "merchant": "CodeRabbit",
+        "sourceUrl": "https://www.coderabbit.ai/pricing",
+        "currentQuote": "$30/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Contabo Cloud VPS 4",
+        "brand": "Contabo",
+        "productUrl": "https://costpicks.com/p/contabo-cloud-vps-4",
+        "category": "Cloud VPS, PaaS & GPU Hosting",
+        "merchant": "Contabo",
+        "sourceUrl": "https://contabo.com/en/vps",
+        "currentQuote": "$5.28/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "DigitalOcean Basic Droplet (2 vCPU / 2 GB)",
+        "brand": "DigitalOcean",
+        "productUrl": "https://costpicks.com/p/digitalocean-basic-droplet",
+        "category": "Cloud VPS, PaaS & GPU Hosting",
+        "merchant": "DigitalOcean",
+        "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+        "currentQuote": "$12/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "ElevenLabs Creator",
+        "brand": "ElevenLabs",
+        "productUrl": "https://costpicks.com/p/elevenlabs-creator",
+        "category": "AI Workflow Automation & Voice SaaS",
+        "merchant": "ElevenLabs",
+        "sourceUrl": "https://elevenlabs.io/pricing",
+        "currentQuote": "$22/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Firecrawl Hobby",
+        "brand": "Firecrawl",
+        "productUrl": "https://costpicks.com/p/firecrawl-hobby",
+        "category": "AI Web Data, Scraping & Search APIs",
+        "merchant": "Firecrawl",
+        "sourceUrl": "https://www.firecrawl.dev/pricing",
+        "currentQuote": "$19/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Lovable Pro",
+        "brand": "Lovable",
+        "productUrl": "https://costpicks.com/p/lovable-pro",
+        "category": "AI App Builders & Coding Assistants",
+        "merchant": "Lovable",
+        "sourceUrl": "https://lovable.dev/pricing",
+        "currentQuote": "$25/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Mailgun Basic",
+        "brand": "Mailgun",
+        "productUrl": "https://costpicks.com/p/mailgun-basic",
+        "category": "Uptime Monitoring, Logs & Transactional Email",
+        "merchant": "Mailgun",
+        "sourceUrl": "https://www.mailgun.com/pricing",
+        "currentQuote": "$15/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Make.com Pro",
+        "brand": "Make",
+        "productUrl": "https://costpicks.com/p/make-pro",
+        "category": "AI Workflow Automation & Voice SaaS",
+        "merchant": "Make",
+        "sourceUrl": "https://www.make.com/en/pricing",
+        "currentQuote": "$26/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "n8n Cloud Starter",
+        "brand": "n8n",
+        "productUrl": "https://costpicks.com/p/n8n-cloud-starter",
+        "category": "AI Workflow Automation & Voice SaaS",
+        "merchant": "n8n",
+        "sourceUrl": "https://n8n.io/pricing",
+        "currentQuote": "€20/mo billed annually",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "EUR",
+        "billingCycle": "annual"
+      },
+      {
+        "productName": "Railway Pro",
+        "brand": "Railway",
+        "productUrl": "https://costpicks.com/p/railway-pro",
+        "category": "Cloud VPS, PaaS & GPU Hosting",
+        "merchant": "Railway",
+        "sourceUrl": "https://railway.com/pricing",
+        "currentQuote": "$20/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "RunPod RTX 4090",
+        "brand": "RunPod",
+        "productUrl": "https://costpicks.com/p/runpod-rtx-4090",
+        "category": "Cloud VPS, PaaS & GPU Hosting",
+        "merchant": "RunPod",
+        "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+        "currentQuote": "Community Cloud on-demand, $0.34 per GPU-hour",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "hourly"
+      },
+      {
+        "productName": "Tabnine Code Assistant",
+        "brand": "Tabnine",
+        "productUrl": "https://costpicks.com/p/tabnine-code-assistant",
+        "category": "AI App Builders & Coding Assistants",
+        "merchant": "Tabnine",
+        "sourceUrl": "https://www.tabnine.com/pricing",
+        "currentQuote": "Pending verification",
+        "verificationStatus": "unverified_seed",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "UptimeRobot Solo",
+        "brand": "UptimeRobot",
+        "productUrl": "https://costpicks.com/p/uptimerobot-solo",
+        "category": "Uptime Monitoring, Logs & Transactional Email",
+        "merchant": "UptimeRobot",
+        "sourceUrl": "https://uptimerobot.com/pricing",
+        "currentQuote": "$13/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Vapi Core Voice AI Platform",
+        "brand": "Vapi",
+        "productUrl": "https://costpicks.com/p/vapi-core",
+        "category": "AI Workflow Automation & Voice SaaS",
+        "merchant": "Vapi",
+        "sourceUrl": "https://vapi.ai/pricing",
+        "currentQuote": "$29/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      },
+      {
+        "productName": "Vultr Cloud Compute",
+        "brand": "Vultr",
+        "productUrl": "https://costpicks.com/p/vultr-cloud-compute",
+        "category": "Cloud VPS, PaaS & GPU Hosting",
+        "merchant": "Vultr",
+        "sourceUrl": "https://www.vultr.com/pricing",
+        "currentQuote": "$6/mo",
+        "verificationStatus": "official_page_checked",
+        "isLiveVerified": false,
+        "isVerifiedFresh": false,
+        "lastCheckedDate": null,
+        "observationCount90d": 0,
+        "windowDays": 90,
+        "minObservedCents": null,
+        "avgObservedCents": null,
+        "maxObservedCents": null,
+        "currency": "USD",
+        "billingCycle": "monthly"
+      }
+    ]
+  },
+  "citations": [
+    "https://apify.com/pricing",
+    "https://betterstack.com/pricing",
+    "https://bolt.new/pricing",
+    "https://brightdata.com/pricing/web-unlocker",
+    "https://contabo.com/en/vps",
+    "https://elevenlabs.io/pricing",
+    "https://lovable.dev/pricing",
+    "https://n8n.io/pricing",
+    "https://railway.com/pricing",
+    "https://uptimerobot.com/pricing",
+    "https://vapi.ai/pricing",
+    "https://www.brevo.com/pricing",
+    "https://www.coderabbit.ai/pricing",
+    "https://www.digitalocean.com/pricing/droplets",
+    "https://www.firecrawl.dev/pricing",
+    "https://www.mailgun.com/pricing",
+    "https://www.make.com/en/pricing",
+    "https://www.runpod.io/gpu-models/rtx-4090",
+    "https://www.tabnine.com/pricing",
+    "https://www.vultr.com/pricing"
+  ],
+  "faqs": [
+    {
+      "question": "How are the hidden overage and unit-cost tables in this report calculated?",
+      "answer": "Every scenario table is generated deterministically from official vendor rate cards using the same open TypeScript formulas powering CostPicks's interactive calculators—covering base tiers, workspace minimums, app-builder seat fees, metered compute, storage overages, outbound bandwidth/egress rates, structured JSON credit multipliers, and BYO voice provider pass-throughs."
+    },
+    {
+      "question": "Are the 90-day price movement stats included in this offline repository export?",
+      "answer": "No. This exported artifact is an offline repository seed snapshot with zero live database observations or live check timestamps. For live PostgreSQL 90-day price_history counts and verification dates, query https://costpicks.com/data/benchmarks/cloud-ai-pricing-overage.json."
+    },
+    {
+      "question": "Can I reproduce or cite this dataset in a blog post, GitHub repo, or LLM prompt?",
+      "answer": "Yes. Both the structured JSON dataset (/data/benchmarks/cloud-ai-pricing-overage.json) and the full Markdown report (/benchmarks/cloud-ai-pricing-overage-report.md) are publicly accessible without authentication, exclude affiliate tracking parameters, and link directly to every official vendor pricing page."
+    }
+  ]
+}

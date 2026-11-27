@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "name": "CostPicks",
+    "url": "https://costpicks.com",
+    "editorialPolicyUrl": "https://costpicks.com/editorial-policy"
+  },
+  "license": "MIT",
+  "generatedAt": "2026-11-27T23:03:31.438Z",
+  "description": "Public, deterministic rate-card tables and formula assumptions powering CostPicks interactive calculators. Excludes all affiliate links, coupon codes, and tracking parameters.",
+  "calculators": {
+    "cloudHosting": {
+      "slug": "cloud-hosting-cost",
+      "title": "Cloud & App Hosting True Monthly Cost Calculator (2026)",
+      "url": "https://costpicks.com/calculators/cloud-hosting-cost",
+      "markdownUrl": "https://costpicks.com/calculators/cloud-hosting-cost.md",
+      "defaults": {
+        "vcpu": 4,
+        "ramGb": 8,
+        "storageGb": 100,
+        "egressGb": 500,
+        "teamSeats": 1,
+        "utilizationPercent": 100,
+        "billingTerm": "monthly",
+        "gpuHoursPerMonth": 0,
+        "gpuCloudTier": "community"
+      },
+      "presets": [
+        {
+          "id": "solo-mvp",
+          "label": "Solo Founder MVP",
+          "summary": "2 vCPU, 2 GB RAM, 40 GB storage, 200 GB egress, 60% active load",
+          "input": {
+            "vcpu": 2,
+            "ramGb": 2,
+            "storageGb": 40,
+            "egressGb": 200,
+            "teamSeats": 1,
+            "utilizationPercent": 60,
+            "billingTerm": "monthly",
+            "gpuHoursPerMonth": 0,
+            "gpuCloudTier": "community"
+          }
+        },
+        {
+          "id": "saas-docker-stack",
+          "label": "SaaS Docker Stack (8 GB)",
+          "summary": "4 vCPU, 8 GB RAM, 100 GB NVMe, 1,000 GB egress, 24/7 always-on",
+          "input": {
+            "vcpu": 4,
+            "ramGb": 8,
+            "storageGb": 100,
+            "egressGb": 1000,
+            "teamSeats": 2,
+            "utilizationPercent": 100,
+            "billingTerm": "commitment",
+            "gpuHoursPerMonth": 0,
+            "gpuCloudTier": "community"
+          }
+        },
+        {
+          "id": "bandwidth-heavy-api",
+          "label": "Bandwidth-Heavy API / GEO Site",
+          "summary": "4 vCPU, 8 GB RAM, 100 GB NVMe, 4,000 GB egress — tests hidden egress fees",
+          "input": {
+            "vcpu": 4,
+            "ramGb": 8,
+            "storageGb": 100,
+            "egressGb": 4000,
+            "teamSeats": 2,
+            "utilizationPercent": 100,
+            "billingTerm": "commitment",
+            "gpuHoursPerMonth": 0,
+            "gpuCloudTier": "community"
+          }
+        },
+        {
+          "id": "zero-ops-team-paas",
+          "label": "Zero-Ops Team App (Bursty)",
+          "summary": "2 vCPU, 4 GB RAM, 40 GB volume, 300 GB egress, 35% average utilization",
+          "input": {
+            "vcpu": 2,
+            "ramGb": 4,
+            "storageGb": 40,
+            "egressGb": 300,
+            "teamSeats": 3,
+            "utilizationPercent": 35,
+            "billingTerm": "monthly",
+            "gpuHoursPerMonth": 0,
+            "gpuCloudTier": "community"
+          }
+        },
+        {
+          "id": "ai-inference-gpu-burst",
+          "label": "Web App + RTX 4090 GPU Burst",
+          "summary": "4 vCPU, 8 GB RAM app server + 60 hrs/mo RunPod RTX 4090 Community Cloud inference",
+          "input": {
+            "vcpu": 4,
+            "ramGb": 8,
+            "storageGb": 100,
+            "egressGb": 500,
+            "teamSeats": 1,
+            "utilizationPercent": 100,
+            "billingTerm": "monthly",
+            "gpuHoursPerMonth": 60,
+            "gpuCloudTier": "community"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "provider": "Contabo Cloud VPS",
+          "productSlug": "contabo-cloud-vps-4",
+          "sourceUrl": "https://contabo.com/en/vps/",
+          "pricingModel": "Fixed VPS tiers (4–16 vCPU / 8–64 GB RAM); unmetered standard outbound traffic",
+          "formulaSummary": "Tier base ($5.28–$42.50/mo on 24-mo term, or $6.75–$49.50/mo month-to-month) + $0.10/GB extra block storage above included NVMe + $0 egress."
+        },
+        {
+          "provider": "Railway Pro",
+          "productSlug": "railway-pro",
+          "sourceUrl": "https://railway.com/pricing",
+          "pricingModel": "Managed PaaS ($20/mo workspace minimum includes $20 of resource usage; no per-seat charge)",
+          "formulaSummary": "max($20, (vCPU × $20 + RAM GB × $10) × utilization% + storage GB × $0.15 + egress GB × $0.05). Additional seats are free. Solo Hobby ($5/mo incl. $5 pool) is noted separately."
+        },
+        {
+          "provider": "DigitalOcean Basic Droplet",
+          "productSlug": "digitalocean-basic-droplet",
+          "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+          "pricingModel": "Hourly VM tiers capped at 672 hrs/mo ($6–$384/mo) with bundled transfer pool",
+          "formulaSummary": "Smallest Droplet matching vCPU/RAM + $0.10/GB block volume above included SSD + $0.01/GB egress above included transfer (1–9 TB)."
+        },
+        {
+          "provider": "Vultr Cloud Compute",
+          "productSlug": "vultr-cloud-compute",
+          "sourceUrl": "https://www.vultr.com/pricing/",
+          "pricingModel": "Hourly global VM tiers across 32 locations ($6–$384/mo) with bundled transfer pool",
+          "formulaSummary": "Smallest Cloud Compute tier matching vCPU/RAM + $0.10/GB extra block storage above included SSD + $0.01/GB egress above included transfer (1–10 TB)."
+        },
+        {
+          "provider": "RunPod RTX 4090",
+          "productSlug": "runpod-rtx-4090",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090",
+          "pricingModel": "Per-second GPU pod billing ($0.34/GPU-hr Community Cloud; $0.89/GPU-hr Secure Cloud)",
+          "formulaSummary": "GPU hours × ($0.34 Community or $0.89 Secure) + optional network volume ($0.07/GB/mo) + $0 standard egress. Availability varies by region."
+        }
+      ],
+      "tiers": {
+        "contabo": [
+          {
+            "label": "Contabo Cloud VPS 4 (4 vCPU / 8 GB / 100 GB NVMe)",
+            "vcpu": 4,
+            "ramGb": 8,
+            "storageGb": 100,
+            "includedEgressGb": null,
+            "monthlyUsd": 6.75,
+            "commitmentMonthlyUsd": 5.28
+          },
+          {
+            "label": "Contabo Cloud VPS 10 (6 vCPU / 12 GB / 150 GB NVMe)",
+            "vcpu": 6,
+            "ramGb": 12,
+            "storageGb": 150,
+            "includedEgressGb": null,
+            "monthlyUsd": 11,
+            "commitmentMonthlyUsd": 8.95
+          },
+          {
+            "label": "Contabo Cloud VPS 20 (8 vCPU / 24 GB / 200 GB NVMe)",
+            "vcpu": 8,
+            "ramGb": 24,
+            "storageGb": 200,
+            "includedEgressGb": null,
+            "monthlyUsd": 18.5,
+            "commitmentMonthlyUsd": 15.5
+          },
+          {
+            "label": "Contabo Cloud VPS 30 (12 vCPU / 48 GB / 250 GB NVMe)",
+            "vcpu": 12,
+            "ramGb": 48,
+            "storageGb": 250,
+            "includedEgressGb": null,
+            "monthlyUsd": 32.5,
+            "commitmentMonthlyUsd": 27.5
+          },
+          {
+            "label": "Contabo Cloud VPS 40 (16 vCPU / 64 GB / 400 GB NVMe)",
+            "vcpu": 16,
+            "ramGb": 64,
+            "storageGb": 400,
+            "includedEgressGb": null,
+            "monthlyUsd": 49.5,
+            "commitmentMonthlyUsd": 42.5
+          }
+        ],
+        "digitalocean": [
+          {
+            "label": "DigitalOcean Basic Droplet (1 vCPU / 1 GB / 25 GB)",
+            "vcpu": 1,
+            "ramGb": 1,
+            "storageGb": 25,
+            "includedEgressGb": 1000,
+            "monthlyUsd": 6
+          },
+          {
+            "label": "DigitalOcean Basic Droplet (2 vCPU / 2 GB / 50 GB)",
+            "vcpu": 2,
+            "ramGb": 2,
+            "storageGb": 50,
+            "includedEgressGb": 2000,
+            "monthlyUsd": 12
+          },
+          {
+            "label": "DigitalOcean Basic Droplet (2 vCPU / 4 GB / 80 GB)",
+            "vcpu": 2,
+            "ramGb": 4,
+            "storageGb": 80,
+            "includedEgressGb": 4000,
+            "monthlyUsd": 24
+          },
+          {
+            "label": "DigitalOcean Basic Droplet (4 vCPU / 8 GB / 160 GB)",
+            "vcpu": 4,
+            "ramGb": 8,
+            "storageGb": 160,
+            "includedEgressGb": 5000,
+            "monthlyUsd": 48
+          },
+          {
+            "label": "DigitalOcean Basic Droplet (8 vCPU / 16 GB / 320 GB)",
+            "vcpu": 8,
+            "ramGb": 16,
+            "storageGb": 320,
+            "includedEgressGb": 6000,
+            "monthlyUsd": 96
+          },
+          {
+            "label": "DigitalOcean Basic Droplet (8 vCPU / 32 GB / 640 GB)",
+            "vcpu": 8,
+            "ramGb": 32,
+            "storageGb": 640,
+            "includedEgressGb": 7000,
+            "monthlyUsd": 192
+          },
+          {
+            "label": "DigitalOcean Basic Droplet (16 vCPU / 64 GB / 1,280 GB)",
+            "vcpu": 16,
+            "ramGb": 64,
+            "storageGb": 1280,
+            "includedEgressGb": 9000,
+            "monthlyUsd": 384
+          }
+        ],
+        "vultr": [
+          {
+            "label": "Vultr Cloud Compute (1 vCPU / 1 GB / 25 GB)",
+            "vcpu": 1,
+            "ramGb": 1,
+            "storageGb": 25,
+            "includedEgressGb": 1000,
+            "monthlyUsd": 6
+          },
+          {
+            "label": "Vultr Cloud Compute (1 vCPU / 2 GB / 55 GB)",
+            "vcpu": 1,
+            "ramGb": 2,
+            "storageGb": 55,
+            "includedEgressGb": 2000,
+            "monthlyUsd": 12
+          },
+          {
+            "label": "Vultr Cloud Compute (2 vCPU / 4 GB / 80 GB)",
+            "vcpu": 2,
+            "ramGb": 4,
+            "storageGb": 80,
+            "includedEgressGb": 3000,
+            "monthlyUsd": 24
+          },
+          {
+            "label": "Vultr Cloud Compute (4 vCPU / 8 GB / 160 GB)",
+            "vcpu": 4,
+            "ramGb": 8,
+            "storageGb": 160,
+            "includedEgressGb": 4000,
+            "monthlyUsd": 48
+          },
+          {
+            "label": "Vultr Cloud Compute (6 vCPU / 16 GB / 320 GB)",
+            "vcpu": 6,
+            "ramGb": 16,
+            "storageGb": 320,
+            "includedEgressGb": 5000,
+            "monthlyUsd": 96
+          },
+          {
+            "label": "Vultr Cloud Compute (8 vCPU / 32 GB / 640 GB)",
+            "vcpu": 8,
+            "ramGb": 32,
+            "storageGb": 640,
+            "includedEgressGb": 6000,
+            "monthlyUsd": 192
+          },
+          {
+            "label": "Vultr Cloud Compute (16 vCPU / 64 GB / 1,280 GB)",
+            "vcpu": 16,
+            "ramGb": 64,
+            "storageGb": 1280,
+            "includedEgressGb": 10000,
+            "monthlyUsd": 384
+          }
+        ]
+      },
+      "meteredRates": {
+        "extraBlockStorageUsdPerGb": 0.1,
+        "vpsEgressOverageUsdPerGb": 0.01,
+        "railwayPro": {
+          "workspaceMinimumUsd": 20,
+          "includedUsageCreditUsd": 20,
+          "perSeatFeeUsd": 0,
+          "vcpuUsdPerMonthAt100Pct": 20,
+          "ramGbUsdPerMonthAt100Pct": 10,
+          "storageUsdPerGb": 0.15,
+          "egressUsdPerGb": 0.05,
+          "soloHobbyReferenceUsd": 5
+        },
+        "runpodRtx4090": {
+          "communityUsdPerGpuHour": 0.34,
+          "secureUsdPerGpuHour": 0.89,
+          "networkVolumeUsdPerGbMonth": 0.07
+        }
+      }
+    },
+    "aiCreditBurn": {
+      "slug": "ai-credit-burn",
+      "title": "AI App Builder & Dev Tool Credit Burn Estimator (2026)",
+      "url": "https://costpicks.com/calculators/ai-credit-burn",
+      "markdownUrl": "https://costpicks.com/calculators/ai-credit-burn.md",
+      "defaults": {
+        "monthlyPrompts": 120,
+        "tokensPerPromptK": 75,
+        "appBuilderSeats": 2,
+        "scrapedPagesPerMonth": 15000,
+        "structuredExtractPercent": 20,
+        "voiceCallMinutesPerMonth": 1000,
+        "voiceProviderProfile": "standard",
+        "activePrDevs": 2,
+        "coderabbitTier": "essentials",
+        "annualBilling": false
+      },
+      "presets": [
+        {
+          "id": "indie-solo-builder",
+          "label": "Indie Solo Builder",
+          "summary": "1 seat, 140 prompts/mo (65K tok/prompt), 4,500 scraped pages (10% JSON), 200 voice mins, 1 PR dev",
+          "input": {
+            "monthlyPrompts": 140,
+            "tokensPerPromptK": 65,
+            "appBuilderSeats": 1,
+            "scrapedPagesPerMonth": 4500,
+            "structuredExtractPercent": 10,
+            "voiceCallMinutesPerMonth": 200,
+            "voiceProviderProfile": "budget",
+            "activePrDevs": 1,
+            "coderabbitTier": "essentials",
+            "annualBilling": false
+          }
+        },
+        {
+          "id": "three-person-ai-startup",
+          "label": "3-Person AI Startup",
+          "summary": "3 seats, 180 prompts/mo, 25,000 RAG pages (25% JSON), 1,500 voice mins, 3 PR devs",
+          "input": {
+            "monthlyPrompts": 180,
+            "tokensPerPromptK": 80,
+            "appBuilderSeats": 3,
+            "scrapedPagesPerMonth": 25000,
+            "structuredExtractPercent": 25,
+            "voiceCallMinutesPerMonth": 1500,
+            "voiceProviderProfile": "standard",
+            "activePrDevs": 3,
+            "coderabbitTier": "essentials",
+            "annualBilling": true
+          }
+        },
+        {
+          "id": "heavy-rag-voice-agent",
+          "label": "High-Volume RAG & Voice Agent",
+          "summary": "2 seats, 300 prompts/mo, 90,000 pages (30% JSON), 5,000 studio voice mins, 5 PR devs",
+          "input": {
+            "monthlyPrompts": 300,
+            "tokensPerPromptK": 100,
+            "appBuilderSeats": 2,
+            "scrapedPagesPerMonth": 90000,
+            "structuredExtractPercent": 30,
+            "voiceCallMinutesPerMonth": 5000,
+            "voiceProviderProfile": "studio",
+            "activePrDevs": 5,
+            "coderabbitTier": "team",
+            "annualBilling": true
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "tool": "Bolt.new Pro / Teams",
+          "productSlug": "bolt-new-pro",
+          "sourceUrl": "https://bolt.new/pricing",
+          "unitModel": "10M monthly tokens on Pro ($25/mo, 2-mo rollover); Teams $30/member/mo (10M/seat)",
+          "formulaSummary": "Monthly tokens = prompts × tokens/prompt. Solo maps to Free (≤1M), Pro $25 (10M), Pro 50 $50 (26M), Pro 100 $100 (55M), Pro 200 $200 (120M). Multi-seat maps to Teams ($30 × seats + extra 10M token blocks if over quota)."
+        },
+        {
+          "tool": "Lovable Pro",
+          "productSlug": "lovable-pro",
+          "sourceUrl": "https://lovable.dev/pricing",
+          "unitModel": "100 shared workspace credits/mo ($25/mo or $250/yr); unlimited workspace seats",
+          "formulaSummary": "1 standard edit ≈ 1 credit. Free covers ≤30 credits/mo; paid selects cheapest valid Pro credit tier ($25/100, $50/200, $100/400, $200/800) or $15 per 50-credit top-up with $0 per extra seat."
+        },
+        {
+          "tool": "Firecrawl",
+          "productSlug": "firecrawl-hobby",
+          "sourceUrl": "https://www.firecrawl.dev/pricing",
+          "unitModel": "1 credit/page for Markdown scrape; ~5 credits/page for structured JSON extraction",
+          "formulaSummary": "Effective credits = markdown pages × 1 + structured JSON pages × 5. Maps to Free (1K), Hobby ($19/$16 annual for 5K), Standard ($99/$83 annual for 100K), Growth ($399/$333 annual for 500K)."
+        },
+        {
+          "tool": "Vapi Core",
+          "productSlug": "vapi-core",
+          "sourceUrl": "https://vapi.ai/pricing",
+          "unitModel": "$29/mo Core base + ~$0.05/min Vapi hosting + BYO STT/LLM/TTS/telephony",
+          "formulaSummary": "Direct Vapi bill = $29/mo + minutes × $0.05. All-in estimate adds BYO external providers: Budget (~$0.05/min), Standard (~$0.09/min), or Studio w/ ElevenLabs (~$0.14/min)."
+        },
+        {
+          "tool": "CodeRabbit",
+          "productSlug": "coderabbit-essentials",
+          "sourceUrl": "https://www.coderabbit.ai/pricing",
+          "unitModel": "Active PR authors only: Essentials $30/mo ($24 annual); Team $60/mo ($48 annual)",
+          "formulaSummary": "Active PR developers × selected tier seat rate (public open-source repos remain $0)."
+        }
+      ],
+      "rateRules": {
+        "boltNewSoloTiers": [
+          {
+            "plan": "Free",
+            "includedTokensM": 1,
+            "monthlyUsd": 0
+          },
+          {
+            "plan": "Pro",
+            "includedTokensM": 10,
+            "monthlyUsd": 25
+          },
+          {
+            "plan": "Pro 50",
+            "includedTokensM": 26,
+            "monthlyUsd": 50
+          },
+          {
+            "plan": "Pro 100",
+            "includedTokensM": 55,
+            "monthlyUsd": 100
+          },
+          {
+            "plan": "Pro 200",
+            "includedTokensM": 120,
+            "monthlyUsd": 200
+          }
+        ],
+        "boltNewTeams": {
+          "monthlyUsdPerSeat": 30,
+          "includedTokensMPerSeat": 10,
+          "extra10MTokensUsd": 20
+        },
+        "lovablePro": {
+          "freeMonthlyCredits": 30,
+          "extraSeatFeeUsd": 0,
+          "topUp50CreditsUsd": 15,
+          "tiers": [
+            {
+              "plan": "Pro 100",
+              "credits": 100,
+              "monthlyUsd": 25,
+              "annualUsdPerYear": 250
+            },
+            {
+              "plan": "Pro 200",
+              "credits": 200,
+              "monthlyUsd": 50,
+              "annualUsdPerYear": 500
+            },
+            {
+              "plan": "Pro 400",
+              "credits": 400,
+              "monthlyUsd": 100,
+              "annualUsdPerYear": 1000
+            },
+            {
+              "plan": "Pro 800",
+              "credits": 800,
+              "monthlyUsd": 200,
+              "annualUsdPerYear": 2000
+            }
+          ]
+        },
+        "firecrawl": {
+          "markdownCreditsPerPage": 1,
+          "structuredJsonCreditsPerPage": 5,
+          "brightDataPaygReferenceUsdPer1kRequests": 1.5,
+          "tiers": [
+            {
+              "plan": "Free",
+              "includedCredits": 1000,
+              "monthlyUsd": 0,
+              "annualMonthlyUsd": 0
+            },
+            {
+              "plan": "Hobby",
+              "includedCredits": 5000,
+              "monthlyUsd": 19,
+              "annualMonthlyUsd": 16
+            },
+            {
+              "plan": "Standard",
+              "includedCredits": 100000,
+              "monthlyUsd": 99,
+              "annualMonthlyUsd": 83
+            },
+            {
+              "plan": "Growth",
+              "includedCredits": 500000,
+              "monthlyUsd": 399,
+              "annualMonthlyUsd": 333
+            }
+          ]
+        },
+        "vapiCore": {
+          "baseMonthlyUsd": 29,
+          "orchestrationUsdPerMinute": 0.05,
+          "externalByoProfiles": {
+            "budget": {
+              "rate": 0.05,
+              "label": "Budget BYO stack (Deepgram + mini LLM + fast TTS + SIP ≈ $0.05/min)"
+            },
+            "standard": {
+              "rate": 0.09,
+              "label": "Standard BYO stack (Deepgram + GPT-4o/Claude + standard TTS ≈ $0.09/min)"
+            },
+            "studio": {
+              "rate": 0.14,
+              "label": "Studio BYO stack (Deepgram + frontier LLM + ElevenLabs TTS + Twilio ≈ $0.14/min)"
+            }
+          }
+        },
+        "codeRabbit": {
+          "publicOpenSourceUsd": 0,
+          "essentialsMonthlyUsdPerActiveDev": 30,
+          "essentialsAnnualUsdPerActiveDev": 24,
+          "teamMonthlyUsdPerActiveDev": 60,
+          "teamAnnualUsdPerActiveDev": 48
+        }
+      }
+    },
+    "automationCost": {
+      "slug": "automation-cost",
+      "title": "Workflow Automation Cost Calculator (2026): Zapier vs Make vs n8n",
+      "url": "https://costpicks.com/calculators/automation-cost",
+      "markdownUrl": "https://costpicks.com/calculators/automation-cost.md",
+      "defaults": {
+        "monthlyRuns": 2500,
+        "stepsPerRun": 8,
+        "annualBilling": false,
+        "eurToUsdRate": 1.08,
+        "selfHostProvider": "contabo",
+        "includeOpsTime": false,
+        "monthlyOpsHours": 2,
+        "engineerHourlyRateUsd": 50
+      },
+      "presets": [
+        {
+          "id": "solo-saas-sync",
+          "label": "Solo SaaS Sync (3 Steps)",
+          "summary": "2,500 runs/mo, 3 steps/run, monthly billing — tests Make vs n8n parity",
+          "input": {
+            "monthlyRuns": 2500,
+            "stepsPerRun": 3,
+            "annualBilling": false,
+            "eurToUsdRate": 1.08,
+            "selfHostProvider": "contabo",
+            "includeOpsTime": false,
+            "monthlyOpsHours": 2,
+            "engineerHourlyRateUsd": 50
+          }
+        },
+        {
+          "id": "ai-agent-pipeline",
+          "label": "AI Agent Pipeline (12 Steps)",
+          "summary": "2,500 runs/mo, 12 steps/run — triggers the per-step credit cliff",
+          "input": {
+            "monthlyRuns": 2500,
+            "stepsPerRun": 12,
+            "annualBilling": false,
+            "eurToUsdRate": 1.08,
+            "selfHostProvider": "contabo",
+            "includeOpsTime": false,
+            "monthlyOpsHours": 2,
+            "engineerHourlyRateUsd": 50
+          }
+        },
+        {
+          "id": "agency-lead-ops",
+          "label": "Growth / Agency Ops (10k Runs)",
+          "summary": "10,000 runs/mo, 8 steps/run, annual billing — 80k Make credits vs 10k n8n runs",
+          "input": {
+            "monthlyRuns": 10000,
+            "stepsPerRun": 8,
+            "annualBilling": true,
+            "eurToUsdRate": 1.08,
+            "selfHostProvider": "railway",
+            "includeOpsTime": false,
+            "monthlyOpsHours": 2,
+            "engineerHourlyRateUsd": 50
+          }
+        },
+        {
+          "id": "high-volume-rag",
+          "label": "High-Volume RAG & Webhooks (50k Runs)",
+          "summary": "50,000 runs/mo, 10 steps/run, annual billing (Contabo 24-mo rate) — where self-hosting n8n saves thousands/year",
+          "input": {
+            "monthlyRuns": 50000,
+            "stepsPerRun": 10,
+            "annualBilling": true,
+            "eurToUsdRate": 1.08,
+            "selfHostProvider": "contabo",
+            "includeOpsTime": false,
+            "monthlyOpsHours": 2,
+            "engineerHourlyRateUsd": 50
+          }
+        },
+        {
+          "id": "ops-time-included",
+          "label": "Founder Time Priced In (2 hrs @ $75/hr)",
+          "summary": "2,500 runs/mo, 10 steps/run with self-hosting maintenance valued at $150/mo",
+          "input": {
+            "monthlyRuns": 2500,
+            "stepsPerRun": 10,
+            "annualBilling": false,
+            "eurToUsdRate": 1.08,
+            "selfHostProvider": "contabo",
+            "includeOpsTime": true,
+            "monthlyOpsHours": 2,
+            "engineerHourlyRateUsd": 75
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "provider": "Self-Hosted n8n (Community Edition)",
+          "productSlug": "contabo-cloud-vps-4",
+          "sourceUrl": "https://docs.n8n.io/hosting/",
+          "additionalSources": [
+            {
+              "label": "Contabo Cloud VPS",
+              "productSlug": "contabo-cloud-vps-4",
+              "url": "https://contabo.com/en/vps/"
+            },
+            {
+              "label": "DigitalOcean Basic Droplets",
+              "productSlug": "digitalocean-basic-droplet",
+              "url": "https://www.digitalocean.com/pricing/droplets"
+            },
+            {
+              "label": "Railway Pro",
+              "productSlug": "railway-pro",
+              "url": "https://railway.com/pricing"
+            }
+          ],
+          "pricingModel": "$0 n8n Community software + VPS/PaaS infrastructure (Contabo, DigitalOcean, or Railway)",
+          "formulaSummary": "Unlimited workflow executions. Contabo VPS 4 ($6.75/mo monthly, $5.28/mo 24-month commitment) handles ≤50k runs/mo and scales to VPS 10 ($11.00/$8.95) above 50k; DigitalOcean scales $12 (≤15k) → $24 (≤75k) → $48 (>75k); Railway Pro starts at $20/mo (≤15k, $20 credit included) → $39 (≤75k) → $64 (>75k). Optional ops-time toggle adds monthly hours × hourly rate."
+        },
+        {
+          "provider": "n8n Cloud",
+          "productSlug": "n8n-cloud-starter",
+          "sourceUrl": "https://n8n.io/pricing/",
+          "pricingModel": "Execution-based EUR billing (1 complete workflow run = 1 execution regardless of steps)",
+          "formulaSummary": "Starter (≤2,500 runs): €20/mo annual (€24/mo monthly); Pro 10k (≤10,000 runs): €50/mo annual (€60/mo monthly); Pro 50k (≤50,000 runs): €120.83/mo annual (€145/mo monthly). Above 50,000 runs estimates multiples of the 50k tier (custom volume or self-hosting recommended). Converted to USD using the selected EUR/USD exchange rate."
+        },
+        {
+          "provider": "Make.com Pro",
+          "productSlug": "make-pro",
+          "sourceUrl": "https://www.make.com/en/pricing",
+          "pricingModel": "Per-module credit billing: 10,000 credits/mo base Pro tier ($26/mo monthly; $21/mo annual equiv)",
+          "formulaSummary": "Billable credits = monthly runs × steps per run (routers/filters are $0; each active module consumes 1 credit). Scales in 10,000-credit Pro blocks ($26/mo monthly or $21/mo annual equivalent); Make also offers lower-feature Core and custom high-volume bundles."
+        },
+        {
+          "provider": "Zapier Professional (Baseline Reference)",
+          "productSlug": null,
+          "sourceUrl": "https://zapier.com/pricing",
+          "pricingModel": "Per-task action billing (triggers, filters & formatters free; each action step = 1 task)",
+          "formulaSummary": "Billable tasks = monthly runs × max(1, steps − 1). Maps to published Zapier Professional tiers: 750 ($29.99/$19.99 annual), 2k ($73.50/$49), 5k ($133.50/$89), 10k ($193.50/$129), 20k ($283.50/$189), 50k ($433.50/$289), 100k ($763.50/$509). Above 100k tasks extrapolates at the 100k per-task rate."
+        }
+      ],
+      "citationUrls": [
+        "https://docs.n8n.io/hosting/",
+        "https://contabo.com/en/vps/",
+        "https://www.digitalocean.com/pricing/droplets",
+        "https://railway.com/pricing",
+        "https://n8n.io/pricing/",
+        "https://www.make.com/en/pricing",
+        "https://zapier.com/pricing"
+      ],
+      "tiers": {
+        "zapierProfessional": [
+          {
+            "tasks": 750,
+            "monthlyUsd": 29.99,
+            "annualMonthlyUsd": 19.99,
+            "label": "Zapier Professional (750 tasks)"
+          },
+          {
+            "tasks": 2000,
+            "monthlyUsd": 73.5,
+            "annualMonthlyUsd": 49,
+            "label": "Zapier Professional (2,000 tasks)"
+          },
+          {
+            "tasks": 5000,
+            "monthlyUsd": 133.5,
+            "annualMonthlyUsd": 89,
+            "label": "Zapier Professional (5,000 tasks)"
+          },
+          {
+            "tasks": 10000,
+            "monthlyUsd": 193.5,
+            "annualMonthlyUsd": 129,
+            "label": "Zapier Professional (10,000 tasks)"
+          },
+          {
+            "tasks": 20000,
+            "monthlyUsd": 283.5,
+            "annualMonthlyUsd": 189,
+            "label": "Zapier Professional (20,000 tasks)"
+          },
+          {
+            "tasks": 50000,
+            "monthlyUsd": 433.5,
+            "annualMonthlyUsd": 289,
+            "label": "Zapier Professional (50,000 tasks)"
+          },
+          {
+            "tasks": 100000,
+            "monthlyUsd": 763.5,
+            "annualMonthlyUsd": 509,
+            "label": "Zapier Professional (100,000 tasks)"
+          }
+        ],
+        "makePro": {
+          "creditsPerBlock": 10000,
+          "monthlyUsdPerBlock": 26,
+          "annualMonthlyEquivUsdPerBlock": 21
+        },
+        "n8nCloudEur": [
+          {
+            "plan": "Starter",
+            "maxExecutionsPerMonth": 2500,
+            "monthlyEur": 24,
+            "annualMonthlyEur": 20
+          },
+          {
+            "plan": "Pro 10k",
+            "maxExecutionsPerMonth": 10000,
+            "monthlyEur": 60,
+            "annualMonthlyEur": 50
+          },
+          {
+            "plan": "Pro 50k",
+            "maxExecutionsPerMonth": 50000,
+            "monthlyEur": 145,
+            "annualMonthlyEur": 120.83
+          }
+        ],
+        "selfHostedN8nInfraUsd": {
+          "contabo": {
+            "upTo50kRunsMonthlyUsd": 6.75,
+            "upTo50kRunsCommitmentUsd": 5.28,
+            "above50kRunsMonthlyUsd": 11,
+            "above50kRunsCommitmentUsd": 8.95
+          },
+          "digitalocean": {
+            "upTo15kRunsMonthlyUsd": 12,
+            "upTo75kRunsMonthlyUsd": 24,
+            "above75kRunsMonthlyUsd": 48
+          },
+          "railwayPro": {
+            "upTo15kRunsMonthlyUsd": 20,
+            "upTo75kRunsMonthlyUsd": 39,
+            "above75kRunsMonthlyUsd": 64
+          }
+        }
+      }
+    }
+  }
+}

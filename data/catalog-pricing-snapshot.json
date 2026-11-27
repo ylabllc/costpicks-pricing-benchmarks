@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "name": "CostPicks",
+    "url": "https://costpicks.com",
+    "liveCatalogUrl": "https://costpicks.com/data/catalog.json",
+    "editorialPolicyUrl": "https://costpicks.com/editorial-policy"
+  },
+  "license": "MIT",
+  "generatedAt": "2026-11-27T23:03:31.438Z",
+  "description": "Public verified specifications and self-serve pricing snapshot for tracked CostPicks products. Strictly excludes affiliate URLs, coupon codes, and internal tracking fields.",
+  "products": [
+    {
+      "slug": "apify-starter",
+      "name": "Apify Starter",
+      "brand": "Apify",
+      "categorySlug": "ai-web-data-apis",
+      "categoryName": "AI Web Data, Scraping & Search APIs",
+      "canonicalUrl": "https://costpicks.com/p/apify-starter",
+      "shortSummary": "Cloud web scraping and browser automation platform featuring thousands of pre-built Actors, starting at $19/month ($17/mo annual) with $19 in included usage credits.",
+      "bestFor": "Developers and growth teams wanting ready-made Actors for Google Maps, LinkedIn, Amazon, and Playwright/Crawlee automation",
+      "notFor": "Simple single-endpoint URL-to-Markdown RAG ingestion where Firecrawl has less pricing complexity",
+      "normalizedSpecs": {
+        "Free Tier": "$0 ($5 monthly platform credit, 16 GB RAM)",
+        "Starter Plan": "$19 / mo ($17/mo annual) — $19 usage credit",
+        "Scale Plan": "$199 / mo ($179/mo annual) — $199 usage credit",
+        "Compute Unit Rate": "~$0.20 / CU (Starter) down to $0.13 / CU",
+        "Pre-built Actor Marketplace": true
+      },
+      "offers": [
+        {
+          "merchant": "Apify",
+          "merchantDomain": "apify.com",
+          "title": "Apify Starter Plan ($19 Included Usage)",
+          "priceCents": 1900,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$19/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": "$17/mo annual",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://apify.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "better-stack-uptime",
+      "name": "Better Stack Uptime & Telemetry",
+      "brand": "Better Stack",
+      "categorySlug": "monitoring-observability-email",
+      "categoryName": "Uptime Monitoring, Logs & Transactional Email",
+      "canonicalUrl": "https://costpicks.com/p/better-stack-uptime",
+      "shortSummary": "Modern uptime monitoring, public status pages, log management, and on-call incident alerting starting with a Free tier and $29/mo responder bundles.",
+      "bestFor": "Engineering teams wanting unified uptime checks, ClickHouse-backed logs, status pages, and Slack/PagerDuty-style on-call",
+      "notFor": "Solo hobby sites that only need basic 5-minute HTTP pings for $0–$9/month",
+      "normalizedSpecs": {
+        "Free Tier": "$0 (10 monitors, 3-min checks, status page)",
+        "Pay-As-You-Go Responder": "From $29 / responder / month",
+        "Logs / Traces Telemetry": "~$0.50 – $1.75 / GB / month",
+        "Check Interval (Paid)": "30-second multi-region checks",
+        "Status Pages & On-Call Scheduling": true
+      },
+      "offers": [
+        {
+          "merchant": "Better Stack",
+          "merchantDomain": "betterstack.com",
+          "title": "Better Stack Responder & Uptime Bundle",
+          "priceCents": 2900,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$29/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://betterstack.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "bolt-new-pro",
+      "name": "Bolt.new Pro",
+      "brand": "StackBlitz",
+      "categorySlug": "ai-app-builders-coding",
+      "categoryName": "AI App Builders & Coding Assistants",
+      "canonicalUrl": "https://costpicks.com/p/bolt-new-pro",
+      "shortSummary": "Browser-native AI full-stack development environment powered by StackBlitz WebContainers, starting at $25/month for 10 million monthly tokens.",
+      "bestFor": "Developers and indie hackers wanting in-browser full-stack Node.js runtime, databases, and 10M monthly tokens",
+      "notFor": "Teams wanting strict non-technical visual editing without touching browser dev sandboxes",
+      "normalizedSpecs": {
+        "Pro Entry Tier": "$25 / month (10M tokens/mo)",
+        "Teams Tier": "$30 / member / month",
+        "Free Tier": "Yes (1M tokens/mo, 300K daily cap)",
+        "Token Rollover": "Up to 2 months on active Pro",
+        "Runtime": "StackBlitz WebContainers",
+        "Custom Domain & Branding Removal": true
+      },
+      "offers": [
+        {
+          "merchant": "StackBlitz",
+          "merchantDomain": "bolt.new",
+          "title": "Bolt.new Pro Monthly Plan (10M Tokens)",
+          "priceCents": 2500,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$25/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://bolt.new/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "brevo-starter",
+      "name": "Brevo Starter (Email + Transactional)",
+      "brand": "Brevo",
+      "categorySlug": "monitoring-observability-email",
+      "categoryName": "Uptime Monitoring, Logs & Transactional Email",
+      "canonicalUrl": "https://costpicks.com/p/brevo-starter",
+      "shortSummary": "Unified marketing and transactional SMTP/API email platform starting at $9/month ($8.08/mo annual) for 5,000 monthly emails and 100k stored contacts.",
+      "bestFor": "Bootstrapped SaaS founders wanting one platform for transactional receipts, newsletters, and lightweight CRM",
+      "notFor": "High-volume developers wanting pure bare-metal SMTP delivery with zero marketing UI",
+      "normalizedSpecs": {
+        "Free Plan": "$0 (300 emails/day, 100K contacts)",
+        "Starter Plan": "$9 / mo ($8.08/mo annual) — 5,000 emails",
+        "Standard Plan": "$18 / mo ($16.17/mo annual) — Automation & A/B",
+        "Branding Removal Add-on": "~$12 / mo on Starter (incl. on Standard)",
+        "Transactional SMTP + REST API": true
+      },
+      "offers": [
+        {
+          "merchant": "Brevo",
+          "merchantDomain": "brevo.com",
+          "title": "Brevo Starter Monthly Plan (5,000 Emails)",
+          "priceCents": 900,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$9/mo",
+          "conditionSummary": "Billed monthly · 5,000 Emails",
+          "alternateTermQuote": "$8.08/mo annual",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.brevo.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "bright-data-web-unlocker",
+      "name": "Bright Data Proxy & Web Unlocker",
+      "brand": "Bright Data",
+      "categorySlug": "ai-web-data-apis",
+      "categoryName": "AI Web Data, Scraping & Search APIs",
+      "canonicalUrl": "https://costpicks.com/p/bright-data-web-unlocker",
+      "shortSummary": "Enterprise web data infrastructure with 72M+ residential IPs, Web Unlocker API ($1.50 per 1,000 requests Pay-As-You-Go), SERP API ($0.75/1k), and $499/mo Scale plans.",
+      "bestFor": "Teams scraping anti-bot-protected targets at scale requiring residential proxies, SERP feeds, and enterprise compliance",
+      "notFor": "Hobby projects needing a flat $19/mo all-in-one Markdown crawler without proxy configuration",
+      "normalizedSpecs": {
+        "Web Unlocker PAYG": "$1.50 per 1,000 requests (Pay-As-You-Go, no monthly minimum)",
+        "Scale Plan": "$499 / month (~384K requests, $1.30/1k)",
+        "SERP API": "From $0.75 – $1.00 / 1,000 queries",
+        "Datacenter / Residential": "$0.90/IP (DC) / from $2.50–$5.00/GB (Res)",
+        "Pay-As-You-Go Option": true
+      },
+      "offers": [
+        {
+          "merchant": "Bright Data",
+          "merchantDomain": "brightdata.com",
+          "title": "Bright Data Web Unlocker (Pay-As-You-Go, per 1,000 requests)",
+          "priceCents": 150,
+          "currency": "USD",
+          "billingCycle": "pay_as_you_go",
+          "billingModel": "pay_as_you_go",
+          "billingTerm": "pay_as_you_go",
+          "priceDisplayUnit": "1,000 requests",
+          "formattedPrice": "$1.50 per 1,000 requests",
+          "conditionSummary": "Pay-As-You-Go",
+          "alternateTermQuote": "Scale plan: $499/mo",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://brightdata.com/pricing/web-unlocker"
+        }
+      ]
+    },
+    {
+      "slug": "coderabbit-essentials",
+      "name": "CodeRabbit Essentials",
+      "brand": "CodeRabbit",
+      "categorySlug": "ai-app-builders-coding",
+      "categoryName": "AI App Builders & Coding Assistants",
+      "canonicalUrl": "https://costpicks.com/p/coderabbit-essentials",
+      "shortSummary": "Automated AI pull-request reviewer for GitHub and GitLab offering line-by-line bug detection, SAST/linter integration, and codebase-aware feedback.",
+      "bestFor": "Engineering teams wanting automated AI PR reviews before human code review",
+      "notFor": "Solo developers looking for an interactive code editor rather than PR review automation",
+      "normalizedSpecs": {
+        "Essentials Monthly": "$30 / developer / month",
+        "Essentials Annual": "$24 / developer / month",
+        "Team Tier": "$48/mo annual ($60/mo monthly)",
+        "Advanced Tier": "$72/mo annual ($90/mo monthly)",
+        "Free Tier": "Yes (PR summaries + free public repos)",
+        "Git Support": "GitHub, GitLab, Azure DevOps, Bitbucket"
+      },
+      "offers": [
+        {
+          "merchant": "CodeRabbit",
+          "merchantDomain": "coderabbit.ai",
+          "title": "CodeRabbit Essentials Monthly Plan",
+          "priceCents": 3000,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$30/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": "$24/mo annual",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.coderabbit.ai/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "contabo-cloud-vps-4",
+      "name": "Contabo Cloud VPS 4",
+      "brand": "Contabo",
+      "categorySlug": "cloud-gpu-vps",
+      "categoryName": "Cloud VPS, PaaS & GPU Hosting",
+      "canonicalUrl": "https://costpicks.com/p/contabo-cloud-vps-4",
+      "shortSummary": "High-RAM budget cloud VPS starting around $5.28/month (multi-year term) with 4 vCPU, 8 GB RAM, 100 GB NVMe storage, and unmetered traffic.",
+      "bestFor": "Bootstrapped SaaS builders, Docker Compose stacks, and bandwidth-heavy web/GEO apps on a strict budget",
+      "notFor": "Workloads needing per-second hourly elastic scaling or hyperscaler managed PaaS services",
+      "normalizedSpecs": {
+        "vCPU": "4 vCPU",
+        "RAM": "8 GB",
+        "Storage": "100 GB NVMe / SSD",
+        "Traffic": "Unmetered (unlimited standard traffic)",
+        "Entry Monthly Rate": "~$5.28 / month (24-mo term)"
+      },
+      "offers": [
+        {
+          "merchant": "Contabo",
+          "merchantDomain": "contabo.com",
+          "title": "Contabo Cloud VPS 4 (4 vCPU / 8 GB RAM)",
+          "priceCents": 528,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$5.28/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://contabo.com/en/vps"
+        }
+      ]
+    },
+    {
+      "slug": "digitalocean-basic-droplet",
+      "name": "DigitalOcean Basic Droplet (2 vCPU / 2 GB)",
+      "brand": "DigitalOcean",
+      "categorySlug": "cloud-gpu-vps",
+      "categoryName": "Cloud VPS, PaaS & GPU Hosting",
+      "canonicalUrl": "https://costpicks.com/p/digitalocean-basic-droplet",
+      "shortSummary": "Developer-friendly cloud VM billed hourly up to a $12/month cap with predictable APIs, managed database add-ons, and simple VPC networking.",
+      "bestFor": "Developers wanting clean DX, hourly billing flexibility, and easy upgrades to Managed Postgres/Redis",
+      "notFor": "Ultra-high-RAM workloads on a $5/mo budget where Contabo offers 4x the memory",
+      "normalizedSpecs": {
+        "vCPU": "2 vCPU",
+        "RAM": "2 GB",
+        "Entry Micro Tier": "$4 / month (512 MB RAM)",
+        "Featured 2 GB Tier": "$12 / month (672-hr cap)",
+        "4 GB Tier": "$24 / month",
+        "Managed Databases": "From $15 / month"
+      },
+      "offers": [
+        {
+          "merchant": "DigitalOcean",
+          "merchantDomain": "digitalocean.com",
+          "title": "DigitalOcean Basic Droplet (2 vCPU / 2 GB RAM)",
+          "priceCents": 1200,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$12/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.digitalocean.com/pricing/droplets"
+        }
+      ]
+    },
+    {
+      "slug": "elevenlabs-creator",
+      "name": "ElevenLabs Creator",
+      "brand": "ElevenLabs",
+      "categorySlug": "ai-automation-voice",
+      "categoryName": "AI Workflow Automation & Voice SaaS",
+      "canonicalUrl": "https://costpicks.com/p/elevenlabs-creator",
+      "shortSummary": "Leading AI voice synthesis, dubbing, and conversational audio API platform with Professional Voice Cloning on the $22/mo ($18.33/mo annual) Creator plan.",
+      "bestFor": "AI media creators, SaaS voice agents, and localization workflows needing studio-grade voices",
+      "notFor": "Basic text-to-speech needs where open-weight local TTS models suffice",
+      "normalizedSpecs": {
+        "Starter Plan": "$6 / mo ($5/mo annual) — 30K credits",
+        "Creator Plan": "$22 / mo ($18.33/mo annual) — 121K credits",
+        "Pro Plan": "$99 / mo ($82.50/mo annual) — 600K credits",
+        "Audio Allowance (Creator)": "~121 minutes TTS / mo",
+        "Professional Voice Cloning": true
+      },
+      "offers": [
+        {
+          "merchant": "ElevenLabs",
+          "merchantDomain": "elevenlabs.io",
+          "title": "ElevenLabs Creator Monthly Plan (121K Credits)",
+          "priceCents": 2200,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$22/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": "$18.33/mo annual",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://elevenlabs.io/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "firecrawl-hobby",
+      "name": "Firecrawl Hobby",
+      "brand": "Firecrawl",
+      "categorySlug": "ai-web-data-apis",
+      "categoryName": "AI Web Data, Scraping & Search APIs",
+      "canonicalUrl": "https://costpicks.com/p/firecrawl-hobby",
+      "shortSummary": "LLM-ready web crawling and structured extraction API turning any website into clean Markdown or JSON, starting at $19/month ($16/mo annual) for 5,000 credits.",
+      "bestFor": "AI engineers building RAG pipelines, deep-research agents, and MCP tools needing clean Markdown/JSON from JS-rendered sites",
+      "notFor": "Teams needing pre-built social media scrapers or residential proxy pools at multi-TB scale",
+      "normalizedSpecs": {
+        "Free Tier": "$0 (1,000 credits/mo, 2 concurrent)",
+        "Hobby Plan": "$19 / mo ($16/mo annual) — 5,000 credits",
+        "Standard Plan": "$99 / mo ($83/mo annual) — 100,000 credits",
+        "Growth Plan": "$399 / mo ($333/mo annual) — 500,000 credits",
+        "Output Formats": "Markdown, JSON Schema, HTML, Screenshots"
+      },
+      "offers": [
+        {
+          "merchant": "Firecrawl",
+          "merchantDomain": "firecrawl.dev",
+          "title": "Firecrawl Hobby Monthly Plan (5,000 Credits)",
+          "priceCents": 1900,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$19/mo",
+          "conditionSummary": "Billed monthly · 5,000 Credits",
+          "alternateTermQuote": "$16/mo annual",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.firecrawl.dev/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "lovable-pro",
+      "name": "Lovable Pro",
+      "brand": "Lovable",
+      "categorySlug": "ai-app-builders-coding",
+      "categoryName": "AI App Builders & Coding Assistants",
+      "canonicalUrl": "https://costpicks.com/p/lovable-pro",
+      "shortSummary": "Full-stack AI app builder generating React/Vite frontends with native Supabase backend integration, GitHub sync, and shared workspace credits starting at $25/month.",
+      "bestFor": "Founders, product teams, and builders shipping full-stack web apps with unlimited workspace collaborators",
+      "notFor": "Developers needing local desktop IDE workflows or token-metered multi-framework sandboxes",
+      "normalizedSpecs": {
+        "Pro Entry Tier": "$25 / month (100 credits/mo)",
+        "Annual Discount": "~$21 / month ($250/yr)",
+        "Business Tier": "$50 / month (SSO & data opt-out)",
+        "Free Tier": "Yes (5 daily credits, 30/mo cap)",
+        "Seat Model": "Unlimited workspace members (shared credits)",
+        "GitHub Sync & Code Export": true
+      },
+      "offers": [
+        {
+          "merchant": "Lovable",
+          "merchantDomain": "lovable.dev",
+          "title": "Lovable Pro Monthly Plan (100 Credits)",
+          "priceCents": 2500,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$25/mo",
+          "conditionSummary": "Billed monthly · 100 Credits",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://lovable.dev/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "mailgun-basic",
+      "name": "Mailgun Basic",
+      "brand": "Mailgun",
+      "categorySlug": "monitoring-observability-email",
+      "categoryName": "Uptime Monitoring, Logs & Transactional Email",
+      "canonicalUrl": "https://costpicks.com/p/mailgun-basic",
+      "shortSummary": "Developer-first transactional email API and SMTP relay starting at $15/month for 10,000 emails with webhook events, inbound routing, and dedicated IP options.",
+      "bestFor": "Engineering teams needing reliable transactional SMTP/API delivery, inbound email parsing, and log retention",
+      "notFor": "Marketing teams looking for drag-and-drop newsletter builders and CRM workflows",
+      "normalizedSpecs": {
+        "Free Tier": "$0 (100 emails/day, 1 custom domain)",
+        "Basic Plan": "$15 / month — 10,000 emails ($1.80/1k extra)",
+        "Foundation Plan": "$35 / month — 50,000 emails",
+        "Scale Plan": "$90 / month — 100,000 emails + Dedicated IP",
+        "Inbound Email Routing & Webhooks": true
+      },
+      "offers": [
+        {
+          "merchant": "Mailgun",
+          "merchantDomain": "mailgun.com",
+          "title": "Mailgun Basic Plan (10,000 Emails/mo)",
+          "priceCents": 1500,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$15/mo",
+          "conditionSummary": "Billed monthly · 10,000 Emails/mo",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.mailgun.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "make-pro",
+      "name": "Make.com Pro",
+      "brand": "Make",
+      "categorySlug": "ai-automation-voice",
+      "categoryName": "AI Workflow Automation & Voice SaaS",
+      "canonicalUrl": "https://costpicks.com/p/make-pro",
+      "shortSummary": "Visual drag-and-drop automation builder with 10,000 monthly credits, custom variables, and priority execution at $26/mo billed monthly ($21/mo annual equivalent billed annually).",
+      "bestFor": "Ops teams and agencies building visual API & AI automations with rich pre-built app integrations",
+      "notFor": "High-frequency branching loops where per-module credit burn outpaces n8n",
+      "normalizedSpecs": {
+        "Free Plan": "$0 / month (1,000 credits/mo)",
+        "Pro Plan (Monthly)": "$26 / month (10,000 credits/mo, billed monthly)",
+        "Pro Plan (Annual)": "$21 / month annual equivalent ($252/yr billed annually, 10,000 credits/mo)",
+        "Base Credits": "10,000 credits / month",
+        "Priority Execution & Full Log Search": true
+      },
+      "offers": [
+        {
+          "merchant": "Make",
+          "merchantDomain": "make.com",
+          "title": "Make.com Pro (10,000 credits/mo, Monthly Billing)",
+          "priceCents": 2600,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$26/mo",
+          "conditionSummary": "Billed monthly · 10,000 credits/mo",
+          "alternateTermQuote": "$21/mo annual equivalent",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.make.com/en/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "n8n-cloud-starter",
+      "name": "n8n Cloud Starter",
+      "brand": "n8n",
+      "categorySlug": "ai-automation-voice",
+      "categoryName": "AI Workflow Automation & Voice SaaS",
+      "canonicalUrl": "https://costpicks.com/p/n8n-cloud-starter",
+      "shortSummary": "Fair-code AI workflow automation platform billed by full workflow executions rather than individual steps, at €20/mo billed annually (€24/mo billed monthly) for 2,500 executions/month.",
+      "bestFor": "Technical builders running multi-step AI agent pipelines without per-operation pricing spikes",
+      "notFor": "Non-technical users wanting the simplest point-and-click UI with zero JSON expressions",
+      "normalizedSpecs": {
+        "Starter Plan (Annual)": "€20/mo billed annually (€240/yr)",
+        "Starter Plan (Monthly)": "€24/mo billed monthly",
+        "Included Executions": "2,500 executions / month",
+        "Pro Plan": "€50/mo billed annually (€60/mo monthly, 10,000 executions)",
+        "Seat Model": "Unlimited users & workflows",
+        "Self-Host Option": true
+      },
+      "offers": [
+        {
+          "merchant": "n8n",
+          "merchantDomain": "n8n.io",
+          "title": "n8n Cloud Starter (2,500 executions/mo, Annual Billing)",
+          "priceCents": 2000,
+          "currency": "EUR",
+          "billingCycle": "annual",
+          "billingModel": "subscription",
+          "billingTerm": "annual",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "€20/mo billed annually",
+          "conditionSummary": "Billed annually (€240/yr) · 2,500 executions/mo",
+          "alternateTermQuote": "€24/mo billed monthly",
+          "annualBillingSavings": {
+            "percent": 17,
+            "basis": "17% annual billing savings (vs €24/mo monthly)"
+          },
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://n8n.io/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "railway-pro",
+      "name": "Railway Pro",
+      "brand": "Railway",
+      "categorySlug": "cloud-gpu-vps",
+      "categoryName": "Cloud VPS, PaaS & GPU Hosting",
+      "canonicalUrl": "https://costpicks.com/p/railway-pro",
+      "shortSummary": "Developer PaaS with git-push Docker deploys, managed Postgres/Redis, and usage-based billing ($20/mo Pro includes $20 resource pool).",
+      "bestFor": "Full-stack teams shipping Node.js, Next.js, or Python + Postgres apps without managing Linux VMs",
+      "notFor": "Predictable fixed-cost high-memory workloads better suited to flat-rate VPS",
+      "normalizedSpecs": {
+        "Hobby Plan": "$5 / month base",
+        "Pro Plan": "$20 / workspace / month minimum (incl. $20 usage; seats free)",
+        "Metered Compute": "$20 / vCPU / mo + $10 / GB RAM / mo",
+        "Managed Postgres & Redis": true,
+        "PR Preview Environments": true
+      },
+      "offers": [
+        {
+          "merchant": "Railway",
+          "merchantDomain": "railway.com",
+          "title": "Railway Pro Plan (Incl. $20 Usage Pool)",
+          "priceCents": 2000,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$20/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://railway.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "runpod-rtx-4090",
+      "name": "RunPod RTX 4090",
+      "brand": "RunPod",
+      "categorySlug": "cloud-gpu-vps",
+      "categoryName": "Cloud VPS, PaaS & GPU Hosting",
+      "canonicalUrl": "https://costpicks.com/p/runpod-rtx-4090",
+      "shortSummary": "Per-second billed cloud GPU instances starting at $0.34 per GPU-hour on Community Cloud on-demand ($0.89 per GPU-hour on Secure Cloud), with availability varying by region.",
+      "bestFor": "AI builders running bursty open-weight LLM inference or fine-tuning jobs",
+      "notFor": "Always-on 24/7 enterprise SLA workloads better suited to reserved clusters",
+      "normalizedSpecs": {
+        "GPU": "NVIDIA RTX 4090 (24 GB VRAM)",
+        "Community Cloud (On-Demand)": "$0.34 per GPU-hour (availability varies by region)",
+        "Secure Cloud (On-Demand)": "$0.89 per GPU-hour (Tier-3/Tier-4 data centers)",
+        "Billing": "Per-second metered (quoted per GPU-hour)",
+        "Region Availability": "Varies by region",
+        "Cold Start": "Fast container templates",
+        "Serverless Option": true
+      },
+      "offers": [
+        {
+          "merchant": "RunPod",
+          "merchantDomain": "runpod.io",
+          "title": "RunPod RTX 4090 Community Cloud On-Demand (per GPU-hour; region availability varies)",
+          "priceCents": 34,
+          "currency": "USD",
+          "billingCycle": "hourly",
+          "billingModel": "on_demand",
+          "billingTerm": "hourly",
+          "priceDisplayUnit": "GPU-hour",
+          "formattedPrice": "$0.34 per GPU-hour",
+          "conditionSummary": "Community Cloud on-demand · Availability varies by region",
+          "alternateTermQuote": "Secure Cloud: $0.89 per GPU-hour",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.runpod.io/gpu-models/rtx-4090"
+        }
+      ]
+    },
+    {
+      "slug": "tabnine-code-assistant",
+      "name": "Tabnine Code Assistant",
+      "brand": "Tabnine",
+      "categorySlug": "ai-app-builders-coding",
+      "categoryName": "AI App Builders & Coding Assistants",
+      "canonicalUrl": "https://costpicks.com/p/tabnine-code-assistant",
+      "shortSummary": "Enterprise privacy-first AI code assistant supporting VS Code, JetBrains, and air-gapped or VPC deployments with zero code retention.",
+      "bestFor": "Regulated engineering organizations requiring strict IP protection, VPC/on-prem hosting, and JetBrains/VS Code support",
+      "notFor": "Hobbyists or solo builders seeking a free or $10/month consumer plan",
+      "normalizedSpecs": {
+        "Code Assistant Tier": "$39 / user / month (billed annually)",
+        "Agentic Platform Tier": "$59 / user / month (billed annually)",
+        "IDE Support": "VS Code, JetBrains, Visual Studio, Eclipse",
+        "Zero Data Retention": true,
+        "Private / Air-Gapped Deploy": "Available on Enterprise"
+      },
+      "offers": [
+        {
+          "merchant": "Tabnine",
+          "merchantDomain": "tabnine.com",
+          "title": "Tabnine Code Assistant (Annual Enterprise Seat Rate)",
+          "priceCents": null,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": null,
+          "billingTerm": "monthly",
+          "priceDisplayUnit": null,
+          "formattedPrice": null,
+          "conditionSummary": null,
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": null,
+          "verificationStatus": "unverified_seed",
+          "sourceUrl": "https://www.tabnine.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "uptimerobot-solo",
+      "name": "UptimeRobot Solo",
+      "brand": "UptimeRobot",
+      "categorySlug": "monitoring-observability-email",
+      "categoryName": "Uptime Monitoring, Logs & Transactional Email",
+      "canonicalUrl": "https://costpicks.com/p/uptimerobot-solo",
+      "shortSummary": "Straightforward commercial uptime monitoring with 60-second checks, SSL/domain alerts, and status pages starting at $13/month monthly ($12/mo annual) on Solo.",
+      "bestFor": "Indie hackers, agencies, and small SaaS apps wanting affordable commercial uptime and SSL expiry alerts",
+      "notFor": "Teams needing distributed tracing, log ingestion, or full incident war-room orchestration",
+      "normalizedSpecs": {
+        "Free Plan": "$0 (50 monitors, 5-min checks, non-commercial)",
+        "Solo Plan": "$13 / month ($12/mo annual, 10 monitors, 60-sec)",
+        "Solo 50 Tier": "$28 / month ($24/mo annual, 50 monitors)",
+        "SSL & Port Monitoring": true
+      },
+      "offers": [
+        {
+          "merchant": "UptimeRobot",
+          "merchantDomain": "uptimerobot.com",
+          "title": "UptimeRobot Solo Monthly Plan (10 Monitors)",
+          "priceCents": 1300,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$13/mo",
+          "conditionSummary": "Billed monthly · 10 Monitors",
+          "alternateTermQuote": "$12/mo annual",
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://uptimerobot.com/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "vapi-core",
+      "name": "Vapi Core Voice AI Platform",
+      "brand": "Vapi",
+      "categorySlug": "ai-automation-voice",
+      "categoryName": "AI Workflow Automation & Voice SaaS",
+      "canonicalUrl": "https://costpicks.com/p/vapi-core",
+      "shortSummary": "Developer voice-agent orchestration platform with $29/month Core tier plus transparent $0.05/min hosting and bring-your-own LLM, STT, and TTS providers.",
+      "bestFor": "Engineering teams building programmable inbound/outbound phone agents with custom LLM, Deepgram, and ElevenLabs pipelines",
+      "notFor": "Creators wanting pre-recorded TTS narration or dubbing rather than real-time phone calls",
+      "normalizedSpecs": {
+        "Core Base Tier": "$29 / month",
+        "Platform Hosting Fee": "~$0.05 / call minute",
+        "Bring Your Own Keys (LLM/TTS/STT)": true,
+        "WebRTC / WebSockets": "Free transport (carrier extra)",
+        "Pro Tier": "$999 / month (dedicated Slack & SLA)"
+      },
+      "offers": [
+        {
+          "merchant": "Vapi",
+          "merchantDomain": "vapi.ai",
+          "title": "Vapi Core Monthly Plan (+ $0.05/min Usage)",
+          "priceCents": 2900,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$29/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://vapi.ai/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "vultr-cloud-compute",
+      "name": "Vultr Cloud Compute",
+      "brand": "Vultr",
+      "categorySlug": "cloud-gpu-vps",
+      "categoryName": "Cloud VPS, PaaS & GPU Hosting",
+      "canonicalUrl": "https://costpicks.com/p/vultr-cloud-compute",
+      "shortSummary": "Global cloud compute and high-frequency NVMe instances across 32 data center locations starting at $6/month with hourly billing.",
+      "bestFor": "Teams needing broad regional edge presence across 32 locations and hourly VPS, bare-metal, or GPU options",
+      "notFor": "Users wanting zero-config PaaS git-push deploys without managing Linux servers",
+      "normalizedSpecs": {
+        "Entry Standard Plan": "$6 / month",
+        "Billing": "Hourly up to monthly cap",
+        "Global Regions": "32 locations",
+        "High-Frequency NVMe": true,
+        "Bare Metal & Cloud GPUs": true
+      },
+      "offers": [
+        {
+          "merchant": "Vultr",
+          "merchantDomain": "vultr.com",
+          "title": "Vultr Cloud Compute Entry Plan",
+          "priceCents": 600,
+          "currency": "USD",
+          "billingCycle": "monthly",
+          "billingModel": "subscription",
+          "billingTerm": "monthly",
+          "priceDisplayUnit": "month",
+          "formattedPrice": "$6/mo",
+          "conditionSummary": "Billed monthly",
+          "alternateTermQuote": null,
+          "annualBillingSavings": null,
+          "inStock": true,
+          "verificationStatus": "official_page_checked",
+          "sourceUrl": "https://www.vultr.com/pricing"
+        }
+      ]
+    }
+  ]
+}
